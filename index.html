@@ -3059,11 +3059,11 @@ const DV=[{t:'Smart TV',d:'Samsung, LG',im:'dv-smart-tv'},{t:'Android TV',d:'Goo
 const TYP={xc:'Xtream Codes',mac:'Adresse MAC · Playlist'};
 /* Applications par appareil (index de DV). À compléter / confirmer par l'équipe OPLI TV. */
 const APPS={
-0:[{n:'BOB Player',t:'mac',ic:'BOB',g:'#ff9a4d,#e8590c',d:"Playlist liée à l'adresse MAC de votre téléviseur.",tu:'smart-tv'},
-   {n:'IBO Player',t:'mac',ic:'IBO',g:'#3a8dff,#1c4fd6',d:'Playlist ajoutée depuis le portail IBO Player.',tu:'smart-tv'},
-   {n:'IBO Pro Player',t:'mac',ic:'PRO',g:'#8a6cff,#4b2fd6',d:"La version Pro d'IBO Player.",tu:'smart-tv'}],
+0:[{n:'BOB Player',t:'mac',ic:'BOB',g:'#ff9a4d,#e8590c',lg:['bob'],d:"Playlist liée à l'adresse MAC de votre téléviseur.",tu:'smart-tv'},
+   {n:'IBO Player',t:'mac',ic:'IBO',g:'#3a8dff,#1c4fd6',lg:['ibo-1','ibo-2','ibo-3'],d:'Playlist ajoutée depuis le portail IBO Player.',tu:'smart-tv'},
+   {n:'IBO Pro Player',t:'mac',ic:'PRO',g:'#8a6cff,#4b2fd6',lg:['ibopro-1','ibopro-2'],d:"La version Pro d'IBO Player.",tu:'smart-tv'}],
 1:[{n:'IPTV Smarters Pro',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',d:'Connexion avec vos accès Xtream Codes.',tu:'android-tv'},
-   {n:'IBO Player',t:'mac',ic:'IBO',g:'#3a8dff,#1c4fd6',d:'Playlist ajoutée depuis le portail IBO Player.',tu:'android-tv'}],
+   {n:'IBO Player',t:'mac',ic:'IBO',g:'#3a8dff,#1c4fd6',lg:['ibo-1','ibo-2','ibo-3'],d:'Playlist ajoutée depuis le portail IBO Player.',tu:'android-tv'}],
 2:[{n:'IPTV Smarters Pro',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',d:"Installée avec l'application Downloader, connexion avec vos accès Xtream Codes.",tu:'fire-tv'}],
 3:[{n:'Smarters Player Lite',t:'xc',ic:'SPL',g:'#4f7bff,#2d3fd6',d:'Le lecteur Smarters pour iPhone, iPad et Apple TV.',tu:'iphone'}],
 4:[{n:'IPTV Smarters Pro',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',d:'Connexion avec vos accès Xtream Codes.',tu:'android'}],
@@ -3072,6 +3072,12 @@ const APPS={
 const OTHER={n:"l'application",l:'Autre application',t:'xc',ic:'?',g:'#a1a1a6,#636366',d:"Votre application n'est pas dans la liste.",tu:'url'};
 const L_ABO=['Voir mon abonnement','#abonnement'],L_ACC=['Ouvrir mes accès','#acces'],L_GEN=['Générer une nouvelle URL','#','data-gen'],L_AST=["Contacter l'assistance",'#assistance'],L_TUT=a=>['Voir mon tutoriel','#tuto-'+a.tu];
 function CKS(p,a){
+ if(a.t==='mac'&&!['lent','ch'].includes(p))return[
+  ["Vérifiez l'application",a.lg&&a.lg.length>1?`${a.n} existe avec ${a.lg.length} logos : vérifiez que c'est bien l'application officielle.`:"Vérifiez que c'est bien l'application officielle.",null,'logos'],
+  ['Lisez le message affiché','Notez-le ou prenez-le en photo : il indique souvent la cause.',null],
+  ['Générez une nouvelle URL',"La playlist ne s'ouvre plus ? Son adresse a sûrement changé.",L_GEN],
+  ['Mettez-la dans votre playlist','Remplacez l\'ancienne URL dans votre playlist actuelle. Mêmes identifiants.',L_ACC],
+  ['Revoyez la configuration',`Suivez le tutoriel ${a.n} pas à pas.`,['Tutoriel '+a.n,'#tuto-'+a.tu]]];
  const ids=a.t==='mac'?`Dans le portail de ${a.n}, vérifiez que votre playlist est bien liée à l'adresse MAC de votre téléviseur, puis actualisez-la.`:`Dans ${a.n}, comparez le serveur, l'utilisateur et le mot de passe avec ceux de Mes accès. Un espace ou une lettre en trop suffit à bloquer.`;
  const C={
  cx:[['Vérifiez votre abonnement',"Regardez votre date d'expiration : un abonnement terminé bloque la connexion.",L_ABO],
@@ -3102,7 +3108,7 @@ function CKS(p,a){
 const W={step:1,pb:null,dv:null,ap:null,done:{}};const wiz=$('#wiz');
 const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const pbIco=p=>`<span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.ic}</svg></span>`;
-const appTile=a=>`<span class="apt" style="background:linear-gradient(145deg,${a.g})" aria-hidden="true">${esc(a.ic)}</span>`;
+const appTile=a=>a.lg?`<img class="apt apt-i" src="img/apps/${a.lg[0]}.webp" alt="">`:`<span class="apt" style="background:linear-gradient(145deg,${a.g})" aria-hidden="true">${esc(a.ic)}</span>`;
 const appName=a=>a.l||a.n;
 function setSteps(){$$('#v-depannage .stp').forEach(s=>{const n=+s.dataset.s;s.classList.toggle('on',n===W.step);s.classList.toggle('done',n<W.step);s.disabled=n>W.step;});}
 function go(st){W.step=st;render();const t=$('#v-depannage .steps');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -3113,13 +3119,13 @@ function render(){setSteps();let h='';const P=PB[W.pb],D=DV[W.dv],A=W.ap;
   h=`<div class="bpk">${pbIco(P)}<span><small>Votre problème</small><b>${esc(P.t)}</b></span><button type="button" class="tlink" data-go="1">Modifier</button></div>`;
   if(W.dv==null){h+=`<p class="wq">Sur quel appareil ?</p><div class="grid2">${DV.map((d,i)=>`<button class="opt opt2 optd" data-dv="${i}"><img class="odv" src="img/${d.im}.webp" alt="" loading="lazy"><span><h4>${esc(d.t)}</h4><p>${esc(d.d)}</p></span>${CHEV}</button>`).join('')}</div>`;}
   else{h+=`<div class="bhero"><div class="bh-tx"><span class="beye">${esc(D.t)}</span><h3>Quelle application utilisez-vous ?</h3><p>Choisissez votre lecteur pour retrouver les vérifications et son tutoriel.</p><button type="button" class="bh-chg" data-dvchg>Changer d'appareil</button></div><img src="img/${D.im}.webp" alt=""></div>
-   <div class="bapps">${(APPS[W.dv]||[]).map((a,i)=>`<button type="button" class="bapp" data-ap="${i}"><span class="bapp-h">${appTile(a)}<span><b>${esc(a.n)}</b><em>${TYP[a.t]}</em></span></span><p>${esc(a.d)}</p><span class="bapp-f"><small>Dépannage guidé</small><span>Continuer ${ARR}</span></span></button>`).join('')}</div>
+   <div class="bapps">${(APPS[W.dv]||[]).map((a,i)=>`<button type="button" class="bapp" data-ap="${i}"><span class="bapp-h">${appTile(a)}<span><b>${esc(a.n)}</b><em>${TYP[a.t]}</em></span></span><span class="bapp-f"><small>${a.lg&&a.lg.length>1?a.lg.length+' logos officiels':'Dépannage guidé'}</small><span>Continuer ${ARR}</span></span></button>`).join('')}</div>
    <button type="button" class="bother" data-ap="-1">Mon application n'est pas dans la liste ${ARR}</button>`;}
  }
  if(W.step===3){const L=CKS(P.id,A),n=L.filter((_,i)=>W.done[i]).length;
-  h=`<div class="bvh"><div><span class="beye">Vos vérifications</span><h3>${esc(P.t)}</h3><p>Suivez ces étapes dans l'ordre. Cochez celles que vous avez faites.</p></div><button type="button" class="tlink" data-go="1">Changer de problème</button></div>
+  h=`<div class="bvh"><div><span class="beye">Vos vérifications</span><h3>${esc(P.t)}</h3><p>Dans l'ordre, puis cochez.</p></div><button type="button" class="tlink" data-go="1">Changer de problème</button></div>
   <div class="bv"><div class="bvl"><div class="bprog"><span>${n} / ${L.length} vérifications effectuées</span><i><b style="width:${Math.round(n/L.length*100)}%"></b></i></div>
-  ${L.map(([t,d,l],i)=>`<div class="bck${W.done[i]?' ok':''}"><span class="bn">${String(i+1).padStart(2,'0')}</span><div class="bck-b"><h4>${esc(t)}</h4><p>${esc(d)}</p>${l?`<a class="blk" href="${l[1]}" ${l[2]||''}>${esc(l[0])} ${ARR}</a>`:''}<label class="bcb"><input type="checkbox" data-ck="${i}"${W.done[i]?' checked':''}><span>Vérification effectuée</span></label></div></div>`).join('')}
+  ${L.map(([t,d,l,x],i)=>`<div class="bck${W.done[i]?' ok':''}"><span class="bn">${String(i+1).padStart(2,'0')}</span><div class="bck-b"><h4>${esc(t)}</h4><p>${esc(d)}</p>${x==='logos'&&A.lg?`<div class="blogos">${A.lg.map(g=>`<img src="img/apps/${g}.webp" alt="Logo ${esc(A.n)}">`).join('')}</div>`:''}${l?`<a class="blk${l[2]==='data-gen'?' pri':''}" href="${l[1]}" ${l[2]||''}>${esc(l[0])} ${ARR}</a>`:''}</div><label class="bcb" title="Marquer comme fait"><input type="checkbox" data-ck="${i}"${W.done[i]?' checked':''}><span class="bcb-c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="bcb-t">${W.done[i]?'Fait':'À faire'}</span></label></div>`).join('')}
   ${n===L.length?`<div class="bdone"><b>Tout est vérifié.</b><span>Ça ne fonctionne toujours pas ? L'équipe prend le relais avec votre dossier.</span><a class="btn pri" href="#assistance">Contacter l'assistance</a></div>`:''}</div>
   <aside class="bside"><span class="beye">Votre installation</span><img src="img/${D.im}.webp" alt=""><b class="bsd">${esc(D.t)}</b>
   <div class="bsa">${appTile(A)}<span><b>${esc(appName(A))}</b><small>${TYP[A.t]}</small></span></div><button type="button" class="tlink" data-go="2">Changer d'application</button>
@@ -3467,6 +3473,32 @@ html.lg-on .lg{background:linear-gradient(180deg,#ffffff 0%,#f2f7fb 20%,#e1ecf6 
 .bs-help b{font-size:17px}.bs-help p{margin:0 0 4px;font-size:14px;line-height:1.5;color:#6e6e73}
 @media(max-width:980px){.bv{grid-template-columns:1fr}.bside{position:static}}
 @media(max-width:620px){.bhero{padding:22px;flex-direction:column-reverse;align-items:flex-start}.bhero img{height:110px;max-width:70%}.bvh{flex-direction:column;align-items:flex-start}.bck{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:18px}.bn{width:36px;height:36px;border-radius:11px;font-size:13.5px}.bprog i{flex-basis:90px}.bapp{padding:18px}}
+
+/* ---------- Bug v2 : bulles plus visuelles, logos officiels ---------- */
+.apt-i{object-fit:cover;background:#fff;padding:0}
+.bapp{gap:16px!important}
+.bapp-h b{font-size:20px!important}
+.bck{grid-template-columns:44px minmax(0,1fr) auto!important;align-items:start;padding:22px 22px 22px 24px!important;border-radius:26px!important;background:linear-gradient(160deg,#ffffff 0%,#f5f8fd 100%)!important}
+.bck h4{font-size:19px!important;margin:4px 0 4px!important}
+.bck p{font-size:15px!important;color:#6e6e73!important;max-width:560px}
+.bn{border-radius:50%!important;background:#1d1d1f!important;color:#fff!important}
+.blk{margin-top:14px!important;padding:9px 16px;border-radius:999px;background:#e8f1ff;color:#0066cc!important;font-size:14.5px!important;transition:background .2s,transform .2s}
+.blk:hover{background:#d9e8ff;text-decoration:none!important;transform:translateY(-1px)}
+.blk.pri{background:linear-gradient(180deg,#1a8cff,#0071e3);color:#fff!important;box-shadow:0 6px 16px rgba(0,113,227,.25)}
+.blk.pri:hover{background:#0071e3}
+.blogos{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.blogos img{width:58px;height:58px;border-radius:15px;box-shadow:0 4px 12px rgba(20,30,60,.14),0 0 0 1px rgba(15,23,42,.06)}
+.bcb{flex-direction:column!important;gap:6px!important;margin:0!important;padding:0!important;border:none!important;width:auto!important;align-items:center}
+.bcb input{position:absolute;opacity:0;width:1px;height:1px}
+.bcb-c{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:transparent;background:#fff;box-shadow:inset 0 0 0 2px #d2d6de;transition:background .25s,box-shadow .25s,color .25s,transform .2s}
+.bcb:hover .bcb-c{box-shadow:inset 0 0 0 2px #0071e3}
+.bcb input:focus-visible+.bcb-c{outline:2px solid #0071e3;outline-offset:2px}
+.bcb-t{font-size:12px;font-weight:600;color:#86868b}
+.bck.ok .bcb-c{background:#30d158;color:#fff;box-shadow:none;transform:scale(1.04)}
+.bck.ok .bcb-t{color:#1f8a52}
+.bck.ok .bn{background:#30d158!important}
+.bck.ok h4,.bck.ok p{opacity:.6}
+@media(max-width:620px){.bck{grid-template-columns:34px minmax(0,1fr) auto!important;padding:18px!important;gap:12px!important}.bn{width:34px!important;height:34px!important}.bcb-c{width:34px;height:34px}.blogos img{width:50px;height:50px;border-radius:13px}.bck h4{font-size:17px!important}}
 
 </style>
 </body>
