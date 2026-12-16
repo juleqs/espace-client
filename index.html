@@ -875,10 +875,10 @@ aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.5m12.5-10-4 17-8.5-7m12.5-10L
 il transmet votre dossier complet à notre équipe.</p>
 <a class="btn pri s3-go" href="#diag" data-diag="tg"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
 stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.5m12.5-10-4 17-8.5-7m12.5-10L9 13.5v6l3.5-3.5"/></svg>Écrire sur Telegram</a></div>
-<a class="s3-v" href="#" data-video aria-label="Voir le guide vidéo Telegram"><span class="s3-vt"><span class="s3-vi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"
+<a class="s3-v" href="#" data-tgv aria-label="Voir le guide vidéo Telegram"><span class="s3-vt"><span class="s3-vi"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"
 stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.5m12.5-10-4 17-8.5-7m12.5-10L9 13.5v6l3.5-3.5"/></svg></span><span
 class="s3-pb"><svg width="13" height="13" viewBox="0 0 24 24" fill="#1d1d1f" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="s3-vx"><b>Le guide
-en vidéo</b><small>Installer, se connecter, nous écrire</small></span></a>
+en vidéo</b><small>Installer Telegram, écrire à @OpliTV</small></span></a>
 </div>
 </section>
 </div>
@@ -3259,7 +3259,7 @@ function renderTuto(id){const d=DEV.find(x=>x.id===id)||DEV[0];
  $('#tlist').innerHTML=d.items.map((it,i)=>`<details class="card tut"${i===openIdx?' open':''}><summary><span class="num">${i+1}</span><span><b>${esc(it.t)}</b><span class="m">${esc(it.m)}</span></span><svg class="cv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
  <div class="tbody"><div><button class="vid vid2" data-video aria-label="Lire la vidéo : ${esc(it.t)}"><img class="tvlogo" src="logo-oplitv.png" alt=""><span class="tvp"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><small>Vidéo · ${esc(it.m)}</small></button>${it.tip?`<p class="tip2">${esc(it.tip)}</p>`:''}</div>
  <div><ol class="stp2">${it.st.map(([b,t])=>`<li><div><b>${esc(b)}</b>${t?`<span>${esc(t)}</span>`:''}</div></li>`).join('')}</ol>${it.mac?`<div class="tmac"><span class="tmac-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tmac-t"><b>Dernière étape</b><small>Demandez l'activation de votre adresse MAC dans votre espace.</small></span><button type="button" class="tmac-b" data-macgo>Demander</button></div>`:''}
- <div class="tact"><a class="btn pri" href="#acces">Générer une nouvelle URL</a><a class="btn" href="https://wa.me/33749194919" target="_blank" rel="noopener">Besoin d'aide ? WhatsApp</a></div></div></div></details>`).join('');
+ <div class="tact"><a class="btn pri" href="#acces">Générer une nouvelle URL</a><a class="btn" href="#assistance">Besoin d'aide ?</a></div></div></div></details>`).join('');
 
  $('#odevs').innerHTML=DEV.filter(x=>x!==d).slice(0,4).map(devCard).join('');openIdx=0;
  $$('#v-tuto [data-video]').forEach(b=>b.addEventListener('click',()=>say('Vidéo à brancher : votre lien YouTube ou fichier vidéo')));$$('#tlist [data-macgo]').forEach(b=>b.addEventListener('click',()=>window.openConseiller&&openConseiller('mac')));}
@@ -3357,6 +3357,48 @@ document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))to
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
 $$('.pf-l a',pop).forEach(a=>a.addEventListener('click',()=>toggle(false)));
 $('#pfin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=160;c.width=c.height=s;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);const u=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('opli_avatar',u)}catch(err){}paint(u);say('Photo de profil mise à jour');};im.src=r.result;};r.readAsDataURL(f);});}
+
+/* ===== Guide vidéo Telegram (aperçu animé, à remplacer par la vraie vidéo) ===== */
+(()=>{
+const TGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.5m12.5-10-4 17-8.5-7m12.5-10L9 13.5v6l3.5-3.5"/></svg>';
+const SC=[
+ {c:'Un souci avec votre service ? Notre équipe vous aide sur Telegram.',h:`<div class="tgv-q"><span class="tgv-qi">?</span><b>Un souci ?</b><small>Pas de panique, on s'en occupe.</small></div>`},
+ {c:'Téléchargez Telegram gratuitement sur votre téléphone.',h:`<div class="tgv-app"><span class="tgv-logo">${TGI}</span><b>Telegram</b><div class="tgv-st"><span>App Store</span><span>Google Play</span></div><span class="tgv-inst"><i></i>Installer</span></div>`},
+ {c:'Dans la recherche, tapez @OpliTV et ouvrez la conversation.',h:`<div class="tgv-ph"><div class="tgv-sb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tgv-ty" data-ty="@OpliTV"></span><i class="tgv-cur"></i></div><div class="tgv-res"><span class="tgv-av"><img src="logo-oplitv.png" alt=""></span><span><b>OPLI TV</b><small>@OpliTV</small></span></div></div>`},
+ {c:'Écrivez votre souci : réponse en 5 à 10 minutes.',h:`<div class="tgv-ph tgv-chat"><div class="tgv-ct"><span class="tgv-av"><img src="logo-oplitv.png" alt=""></span><b>OPLI TV</b></div><p class="tgv-m u">Bonjour, j'ai un souci avec ma playlist.</p><p class="tgv-m t"><i></i><i></i><i></i></p><p class="tgv-m b">Bonjour ! On regarde ça tout de suite.</p></div>`}
+];
+const D=3600;
+const ov=document.createElement('div');ov.className='tgv';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Guide vidéo : nous écrire sur Telegram');
+ov.innerHTML=`<div class="tgv-box"><div class="tgv-bars">${SC.map(()=>'<span><i></i></span>').join('')}</div>
+<img class="tgv-brand" src="logo-oplitv.png" alt="" aria-hidden="true"><button type="button" class="tgv-x" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div class="tgv-stage">${SC.map((s,i)=>`<div class="tgv-sc" data-i="${i}">${s.h}</div>`).join('')}
+<div class="tgv-end"><span class="tgv-logo">${TGI}</span><b>À vous de jouer</b><small>Écrivez-nous sur Telegram : @OpliTV</small><div class="tgv-ea"><button type="button" class="tgv-go">${TGI}Écrire sur Telegram</button><button type="button" class="tgv-re">Revoir</button></div></div></div>
+<p class="tgv-cap" aria-live="polite"></p></div>`;
+document.body.appendChild(ov);
+const sc=[...ov.querySelectorAll('.tgv-sc')],bars=[...ov.querySelectorAll('.tgv-bars i')],cap=ov.querySelector('.tgv-cap'),end=ov.querySelector('.tgv-end');
+let tm=[],last=null;
+const clr=()=>{tm.forEach(clearTimeout);tm=[]};
+function show(i){
+ sc.forEach((e,k)=>e.classList.toggle('on',k===i));end.classList.remove('on');
+ bars.forEach((b,k)=>{b.style.transition='none';b.style.width=k<i?'100%':'0%'});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{bars[i].style.transition=`width ${D}ms linear`;bars[i].style.width='100%'}));
+ cap.textContent=SC[i].c;
+ const ty=sc[i].querySelector('.tgv-ty');
+ if(ty){ty.textContent='';const w=ty.dataset.ty;[...w].forEach((ch,k)=>tm.push(setTimeout(()=>{ty.textContent+=ch},350+k*130)))}
+ tm.push(setTimeout(()=>i<SC.length-1?show(i+1):fin(),D));
+}
+function fin(){sc.forEach(e=>e.classList.remove('on'));end.classList.add('on');cap.textContent='Besoin d\u2019aide ? Écrivez à @OpliTV sur Telegram.'}
+function play(){clr();show(0)}
+function open(e){e&&e.preventDefault();last=document.activeElement;ov.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>ov.classList.add('in'));ov.querySelector('.tgv-x').focus();play()}
+function close(){clr();ov.classList.remove('in');document.documentElement.style.overflow='';setTimeout(()=>{ov.hidden=true},220);last&&last.focus&&last.focus()}
+ov.querySelector('.tgv-x').addEventListener('click',close);
+ov.querySelector('.tgv-re').addEventListener('click',play);
+ov.querySelector('.tgv-go').addEventListener('click',()=>{close();const g=document.querySelector('#v-assistance .ab-go');g&&g.click()});
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+document.querySelectorAll('[data-tgv]').forEach(a=>a.addEventListener('click',open));
+window.openTgGuide=open;
+})();
 
 route();
 }
@@ -3998,6 +4040,71 @@ html.dark .tsrch{background:rgba(255,255,255,.08)!important}
 .sub-bg .sb3{opacity:.24}
 @media(max-width:620px){.sub-logo{height:24px}}
 .sub-ring svg{overflow:visible}
+
+/* ---------- Assistance : bannière moins haute ---------- */
+.aban{min-height:0}
+.aban .ab-in{padding:30px 46px;gap:0;max-width:600px}
+.aban .ab-in h2{font-size:clamp(28px,3vw,40px);margin:6px 0 8px}
+.aban .ab-in p{font-size:16px;margin:0 0 18px;max-width:470px}
+@media(max-width:760px){
+.aban .ab-img{height:150px}
+.aban .ab-in{padding:0 20px 20px!important;margin-top:-26px!important}
+.aban .ab-in h2{font-size:27px}.aban .ab-in p{font-size:15px;margin-bottom:16px}
+}
+
+/* ---------- Guide vidéo Telegram ---------- */
+.tgv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,8,14,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .22s}
+.tgv.in{opacity:1}.tgv[hidden]{display:none}
+.tgv-box{position:relative;width:min(760px,100%);aspect-ratio:16/10;border-radius:26px;overflow:hidden;color:#fff;background:radial-gradient(70% 60% at 15% 0%,rgba(42,171,238,.38),transparent 70%),radial-gradient(60% 60% at 100% 100%,rgba(94,92,230,.3),transparent 70%),#0b0f17;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+.tgv-bars{position:absolute;left:18px;right:18px;top:14px;display:flex;gap:6px;z-index:3}
+.tgv-bars span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.tgv-bars i{display:block;height:100%;width:0;background:#fff}
+.tgv-brand{position:absolute;left:20px;top:30px;height:18px;width:auto;filter:invert(1);opacity:.9;z-index:3}
+.tgv-x{position:absolute;right:14px;top:26px;z-index:3;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center}
+.tgv-x:hover{background:rgba(255,255,255,.24)}
+.tgv-stage{position:absolute;inset:64px 20px 64px}
+.tgv-sc,.tgv-end{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tgv-sc.on,.tgv-end.on{opacity:1;transform:none;pointer-events:auto}
+.tgv-cap{position:absolute;left:0;right:0;bottom:20px;margin:0;padding:0 24px;text-align:center;font-size:16px;font-weight:500;color:rgba(255,255,255,.9)}
+.tgv-q,.tgv-app,.tgv-end{flex-direction:column;text-align:center;gap:8px}
+.tgv-q{display:flex;align-items:center}
+.tgv-qi{width:74px;height:74px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;background:linear-gradient(145deg,#ff9f0a,#ff6b00);box-shadow:0 12px 30px rgba(255,140,0,.35);margin-bottom:8px}
+.tgv-q b,.tgv-app>b,.tgv-end b{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em}
+.tgv-q small,.tgv-end small{font-size:15px;color:rgba(255,255,255,.7)}
+.tgv-app{display:flex;align-items:center}
+.tgv-logo{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#37bbfe,#2296d6);box-shadow:0 12px 30px rgba(42,171,238,.4);margin-bottom:6px}
+.tgv-logo svg{width:38px;height:38px;margin-left:-3px}
+.tgv-st{display:flex;gap:8px;margin-top:4px}.tgv-st span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
+.tgv-inst{position:relative;overflow:hidden;margin-top:10px;padding:9px 26px;border-radius:999px;background:#fff;color:#1d1d1f;font-size:14px;font-weight:700}
+.tgv-sc.on .tgv-inst i{position:absolute;left:0;bottom:0;height:3px;background:#2aabee;animation:tgvfill 2.6s .4s ease forwards;width:0}
+@keyframes tgvfill{to{width:100%}}
+.tgv-ph{width:min(330px,100%);border-radius:22px;background:#f2f2f7;color:#1d1d1f;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.tgv-sb{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:12px;background:#e3e3e8;color:#8e8e93;font-size:15px}
+.tgv-ty{color:#1d1d1f;font-weight:500}.tgv-cur{width:2px;height:18px;background:#2aabee;animation:tgvbl 1s steps(1) infinite}
+@keyframes tgvbl{50%{opacity:0}}
+.tgv-res{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border-radius:12px;background:#fff;opacity:0}
+.tgv-sc.on .tgv-res{animation:tgvin .4s 1.6s ease forwards}
+.tgv-res b{display:block;font-size:15px}.tgv-res small{font-size:13px;color:#2aabee}
+.tgv-av{flex:none;width:38px;height:38px;border-radius:50%;background:#1b2230;display:flex;align-items:center;justify-content:center}
+.tgv-av img{width:28px;height:auto;filter:invert(1)}
+@keyframes tgvin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tgv-chat{display:flex;flex-direction:column;gap:8px;background:#dfe8f1}
+.tgv-ct{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.06)}.tgv-ct b{font-size:15px}
+.tgv-m{margin:0;max-width:80%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.35;opacity:0}
+.tgv-m.u{align-self:flex-end;background:#e1ffc7;border-bottom-right-radius:5px}
+.tgv-m.b{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.tgv-m.t{align-self:flex-start;background:#fff;display:flex;gap:4px;padding:12px 14px}.tgv-m.t i{width:6px;height:6px;border-radius:50%;background:#a1a1a6;animation:tp 1s infinite}
+.tgv-m.t i:nth-child(2){animation-delay:.15s}.tgv-m.t i:nth-child(3){animation-delay:.3s}
+.tgv-sc.on .tgv-m.u{animation:tgvin .35s .3s ease forwards}
+.tgv-sc.on .tgv-m.t{animation:tgvin .3s 1.1s ease forwards,tgvout .2s 2.2s ease forwards}
+.tgv-sc.on .tgv-m.b{animation:tgvin .35s 2.3s ease forwards}
+@keyframes tgvout{to{opacity:0;height:0;padding:0;margin:-8px 0 0}}
+.tgv-end{display:flex;align-items:center}
+.tgv-ea{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.tgv-go,.tgv-re{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600}
+.tgv-go{background:#2aabee;color:#fff}.tgv-go svg{width:17px;height:17px}.tgv-go:hover{background:#229ed9}
+.tgv-re{background:rgba(255,255,255,.14);color:#fff}.tgv-re:hover{background:rgba(255,255,255,.24)}
+@media(max-width:620px){.tgv{padding:12px}.tgv-box{aspect-ratio:auto;height:min(560px,82vh)}.tgv-cap{font-size:14.5px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.tgv-sc,.tgv-end{transition:none}.tgv-res,.tgv-m{animation:none!important;opacity:1!important}.tgv-m.t{display:none}}
 
 </style>
 </body>
