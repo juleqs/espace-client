@@ -2912,7 +2912,7 @@ rep:"Bonjour 👋 Vos identifiants expirent le <b>14 mars 2027</b>. Pensez à re
 'y'],['r','Autre question']]},
 ren:{u:"Bonjour, je souhaite renouveler mon abonnement.",t:'Renouvellement',c:'REN',ok:"Avec plaisir ✓ J'ai transmis votre demande de renouvellement à l'équipe.",rep:"Bonjour 👋 Merci de votre fidélité ! Quelle durée souhaitez-vous ? Les jours restants sur votre abonnement sont conservés.",
 nx:[['d3','3 mois'],['d6','6 mois'],['d12','12 mois','y']]},
-mac:{u:"Bonjour, je souhaite activer l'adresse MAC de mon appareil.",t:'Activation adresse MAC',c:'MAC',ok:"C'est noté ✓ Votre demande d'activation est transmise à l'équipe.",rep:"Bonjour 👋 Envoyez-nous l'adresse MAC et la clé affichées dans votre application : une photo de l'écran suffit. L'équipe active votre playlist en quelques minutes.",nx:[['r','Autre question']]},
+mac:{u:"Bonjour, je souhaite activer l'adresse MAC de mon appareil.",t:'Activation adresse MAC',c:'MAC',ok:"C'est noté ✓ Votre demande d'activation est transmise à l'équipe.",rep:"Bonjour 👋 Envoyez-nous l'adresse MAC affichée dans votre application. Après vérification, l'équipe l'active pour toute la durée de votre offre.",nx:[['r','Autre question']]},
 film:{u:"Bonjour, j'aimerais qu'un film ou une série soit ajouté au catalogue.",t:'Demande de film / série',c:'FLM',ok:"Avec plaisir ✓ Votre demande est transmise à l'équipe.",
 rep:"Bonjour 👋 Merci ! Envoyez-nous le titre (et l'année si possible) : nous vérifions s'il peut être ajouté, et nous vous prévenons ici dès qu'il est disponible.",nx:[['r',
 'Autre question']]},
@@ -3083,10 +3083,10 @@ const APPS={
    {n:'IBO Pro Player',t:'mac',ic:'PRO',g:'#8a6cff,#4b2fd6',lg:['ibopro-1','ibopro-2'],d:"La version Pro d'IBO Player.",tu:'smart-tv'}],
 1:[{n:'IPTV Smarters Pro',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',lg:['smarters-pro'],d:'Connexion avec vos accès Xtream Codes.',tu:'android-tv'},
    {n:'IBO Player',t:'mac',ic:'IBO',g:'#3a8dff,#1c4fd6',lg:['ibo-1','ibo-2','ibo-3'],d:'Playlist ajoutée depuis le portail IBO Player.',tu:'android-tv'}],
-2:[{n:'IPTV Smarters Pro',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',lg:['smarters-pro'],d:"Installée avec l'application Downloader, connexion avec vos accès Xtream Codes.",tu:'fire-tv'}],
+2:[{n:'Smarters Player Lite',t:'xc',ic:'SPL',g:'#4f7bff,#2d3fd6',lg:['smarters-lite'],d:'Installée avec Downloader (code 702807).',tu:'fire-tv'}],
 3:[{n:'Smarters Player Lite',t:'xc',ic:'SPL',g:'#4f7bff,#2d3fd6',lg:['smarters-lite'],d:'Le lecteur Smarters pour iPhone et iPad.',tu:'iphone'},
    {n:'Zen IPTV Player',t:'xc',ic:'Z',g:'#7a6cff,#2b2f3a',lg:['zen'],zen:1,d:'Créez votre compte Zen, puis ajoutez votre source OPLI TV.',tu:'iphone'}],
-4:[{n:'IPTV Smarters Pro',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',lg:['smarters-pro'],d:'Connexion avec vos accès Xtream Codes.',tu:'android'}],
+4:[{n:'Smarters Player Lite',t:'xc',ic:'SPL',g:'#4f7bff,#2d3fd6',lg:['smarters-lite'],d:'Installée avec Downloader (code 702807).',tu:'android'}],
 5:[{n:'IPTV Smarters',t:'xc',ic:'IS',g:'#5b5bff,#3127c9',lg:['smarters-pro'],d:'Pour PC Windows.',tu:'ordinateur'},
    {n:'Smarters Player Lite',t:'xc',ic:'SPL',g:'#4f7bff,#2d3fd6',lg:['smarters-lite'],d:'Pour Mac.',tu:'ordinateur'}]};
 const OTHER={n:"l'application",l:'Autre application',t:'xc',ic:'?',g:'#a1a1a6,#636366',d:"Votre application n'est pas dans la liste.",tu:'url'};
@@ -3187,31 +3187,19 @@ const XT=[['Ouvrez « Mes accès »','Dans votre espace client, touchez « Gén�
 ['Saisissez vos identifiants','Nom : OPLI TV. Puis votre utilisateur, votre mot de passe et l\'URL copiée.'],['Validez et patientez','Le premier chargement des chaînes peut prendre une à deux minutes.']];
 
 const DEV=[
-{id:'smart-tv',k:'tv',n:'Smart TV',s:'Samsung, LG, téléviseurs connectés',items:[
- {t:'Samsung Smart TV',m:'IBO Player · 4 min',st:[['Ouvrez l\'App Store Samsung','Depuis l\'accueil de la TV, ouvrez « Apps » et cherchez « IBO Player ».'],['Installez puis ouvrez IBO Player',
-'Notez l\'adresse MAC et la clé affichées à l\'écran.'],['Envoyez-les au support OPLI','Sur WhatsApp, avec une photo de l\'écran : l\'équipe active votre playlist.'],['Redémarrez l\'application',
-'Vos chaînes, films et séries apparaissent.']],tip:'Gardez la TV connectée en Wi-Fi 5 GHz ou en câble pour une image fluide.'},
- {t:'LG Smart TV',m:'IBO Player · 4 min',st:[['Ouvrez le LG Content Store','Cherchez « IBO Player » et installez-le.'],['Ouvrez IBO Player','Notez l\'adresse MAC et la clé affichées.'],
-['Envoyez-les au support OPLI','L\'équipe active votre playlist en quelques minutes.'],['Relancez l\'application','Le contenu se charge automatiquement.']]},
- {t:'Changer l\'URL sur Smart TV',m:'2 min',st:[['Obtenez la nouvelle URL','Section « Mes accès », bouton « Générer ».'],['Envoyez-la au support','L\'équipe met à jour votre playlist IBO Player.'],
-['Relancez IBO Player','Fermez complètement l\'application puis rouvrez-la.']]}]},
+{id:'smart-tv',k:'tv',n:'Smart TV',s:'Samsung, LG, Hisense…',items:[
+ {t:'IBO Player',m:'Samsung, LG, Hisense · 4 min',mac:1,st:[['Installez IBO Player','Cherchez « IBO Player » dans le store de votre TV et installez-la.'],['Notez l\'adresse MAC et la clé','Ouvrez l\'application : l\'adresse MAC et la clé d\'appareil s\'affichent à l\'écran.'],['Ajoutez votre playlist sur iboplayer.com','Dans « Manage Playlists », entrez la MAC et la clé, puis « Add XC Playlist » : nom Opli TV, Host (votre URL), identifiant et mot de passe.'],['Relancez l\'application','Sélectionnez la playlist Opli TV : le contenu se charge automatiquement.']]},
+ {t:'IBO Pro Player',m:'Samsung, LG, Hisense · 4 min',mac:1,st:[['Installez IBO Pro Player','Cherchez « IBO Pro Player » dans le store de votre TV. Deux logos existent : vérifiez que c\'est la bonne application.'],['Notez l\'adresse MAC et la clé','Ouvrez l\'application : l\'adresse MAC et la clé d\'appareil s\'affichent à l\'écran.'],['Ajoutez votre playlist sur le site','Dans « Manage Playlist », entrez la MAC et la clé, puis « Add XC Playlist » : nom, Host (votre URL), identifiant et mot de passe. Validez avec « Submit ».'],['Relancez l\'application','Redémarrez, touchez « Continuer » et sélectionnez la playlist : le contenu se charge.']]},
+ {t:'BOB Player',m:'Samsung, LG, Hisense · 4 min',mac:1,st:[['Installez BOB Player','Cherchez « BOB Player » dans le store de votre TV et installez-la.'],['Notez l\'adresse MAC et la clé','Ouvrez l\'application : l\'adresse MAC et la clé d\'appareil s\'affichent à l\'écran.'],['Ajoutez votre playlist sur le site de BOB Player','Entrez la MAC et la clé, puis ajoutez votre playlist avec votre URL, votre identifiant et votre mot de passe.'],['Relancez l\'application','Le contenu se charge automatiquement.']]}]},
 {id:'iphone',k:'phone',n:'iPhone et iPad',s:'iOS et iPadOS',items:[
- {t:'Installer Smarters Player Lite',m:'App Store · 3 min',st:[['Ouvrez l\'App Store','Cherchez « Smarters Player Lite » et installez-la.'],...XT],tip:'Utilisez l\'URL « Smarters Player Lite » de la section Mes accès.'}
-,
- {t:'Diffuser sur la TV avec AirPlay',m:'2 min',st:[['Lancez une chaîne','Dans Smarters Player Lite.'],['Touchez l\'icône AirPlay','Choisissez votre Apple TV ou votre TV compatible.']]}
-]},
+ {t:'Smarters Player Lite',m:'App Store · 3 min',st:[['Installez Smarters Player Lite','Depuis l\'App Store.'],['Choisissez « XTREAM CODE »','Ouvrez l\'application et touchez « XTREAM CODE ».'],['Remplissez vos accès','Playlist Name : Opli TV, votre identifiant, votre mot de passe et l\'URL qui contient « Smarters » (dans Mes accès). Puis « ADD PLAYLIST ».'],['Patientez','Le chargement prend de quelques secondes à quelques minutes, puis Live, Films et Séries apparaissent.']]}]},
 {id:'android',k:'android',n:'Android',s:'Smartphones et tablettes',items:[
- {t:'Installer IPTV Smarters',m:'Google Play · 4 min',st:[['Ouvrez le Play Store','Cherchez « IPTV Smarters Pro » et installez-la.'],...XT]},
- {t:'Changer l\'URL sur Android',m:'2 min',st:[['Ouvrez « Mes accès »','Obtenez puis copiez la nouvelle URL.'],['Dans l\'application, modifiez le profil','Menu utilisateurs, crayon sur votre profil, remplacez l\'URL.'],
-['Enregistrez et relancez','Vos identifiants restent les mêmes.']]}]},
+ {t:'Smarters Player Lite',m:'Downloader · 4 min',st:[['Installez Downloader','Depuis le Play Store.'],['Téléchargez Smarters Player Lite','Dans Downloader, tapez le code 702807, cliquez sur le lien puis sur « Installer ».'],['Ajoutez votre playlist','Ouvrez l\'application, touchez « XTREAM CODE » et remplissez : Opli TV, votre identifiant, votre mot de passe et l\'URL qui contient « Smarters » (dans Mes accès). Puis « ADD PLAYLIST ».'],['Patientez','Le chargement prend de quelques secondes à quelques minutes, puis Live, Films et Séries apparaissent.']]}]},
 {id:'fire-tv',k:'stick',n:'Amazon Fire TV',s:'Fire TV Stick, Fire TV Cube',items:[
- {t:'Installer Smarters sur Fire TV Stick',m:'Downloader · 5 min',st:[['Autorisez les applications inconnues','Paramètres, Ma Fire TV, Options pour les développeurs.'],['Installez « Downloader »',
-'Depuis la recherche de la Fire TV.'],['Téléchargez Smarters','Dans Downloader, saisissez le lien fourni par le support OPLI.'],...XT.slice(1)],tip:'Demandez le lien de téléchargement au support WhatsApp si besoin.'}
-]},
+ {t:'Smarters Player Lite',m:'Fire TV Stick · 5 min',st:[['Activez les options pour les développeurs','Dans Paramètres › Ma Fire TV › Options pour les développeurs.'],['Installez Downloader, puis tapez 702807','Cliquez sur le lien de téléchargement, puis sur « Installer ».'],['Ajoutez votre playlist','Ouvrez l\'application, touchez « XTREAM CODE » et remplissez : Opli TV, votre identifiant, votre mot de passe et l\'URL qui contient « Smarters » (dans Mes accès). Puis « ADD PLAYLIST ».'],['Patientez','Le chargement prend de quelques secondes à quelques minutes, puis Live, Films et Séries apparaissent.']]}]},
 {id:'android-tv',k:'box',n:'Android TV et Google TV',s:'Sony, Xiaomi, Shield, Chromecast',items:[
  {t:'Installer IPTV Smarters',m:'Google Play · 4 min',st:[['Ouvrez le Play Store de la TV','Cherchez « IPTV Smarters Pro ».'],...XT]},
- {t:'Installer IBO Player',m:'4 min',st:[['Installez IBO Player','Depuis le Play Store de la TV.'],['Notez l\'adresse MAC et la clé','Elles s\'affichent au premier lancement.'],
-['Envoyez-les au support OPLI','L\'équipe active votre playlist.']]}]},
+ {t:'IBO Player',m:'Android TV · 4 min',mac:1,st:[['Installez IBO Player','Cherchez « IBO Player » dans le Play Store de la TV et installez-la.'],['Notez l\'adresse MAC et la clé','Ouvrez l\'application : l\'adresse MAC et la clé d\'appareil s\'affichent à l\'écran.'],['Ajoutez votre playlist sur iboplayer.com','Dans « Manage Playlists », entrez la MAC et la clé, puis « Add XC Playlist » : nom Opli TV, Host (votre URL), identifiant et mot de passe.'],['Relancez l\'application','Sélectionnez la playlist Opli TV : le contenu se charge automatiquement.']]}]},
 {id:'apple-tv',k:'apple',n:'Apple TV',s:'Apple TV HD et 4K',items:[
  {t:'Installer Smarters Player Lite',m:'App Store · 3 min',st:[['Ouvrez l\'App Store de l\'Apple TV','Cherchez « Smarters Player Lite ».'],...XT]}]},
 {id:'ordinateur',k:'pc',n:'PC et Mac',s:'Windows, macOS, navigateur',items:[
@@ -3240,8 +3228,9 @@ const L=[{c:'Présentation',t:'Vidéo de présentation OPLI TV',m:'Débutant · 
 {c:'Android',t:'Smartphone Android & Tablette',m:'Débutant · 4 min',h:'#tuto-android',i:0},
 {c:'Apple',t:'iPhone, iPad & Mac',m:'Débutant · 3 min',h:'#tuto-iphone',i:0},
 {c:'PC',t:'PC Windows',m:'Débutant · 5 min',h:'#tuto-ordinateur',i:0},
-{c:'Smart TV',t:'Samsung Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:0},
-{c:'Smart TV',t:'LG Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:1},
+{c:'Smart TV',t:'IBO Player · Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:0},
+{c:'Smart TV',t:'IBO Pro Player · Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:1},
+{c:'Smart TV',t:'BOB Player · Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:2},
 {c:'Boîtier',t:'Amazon Fire TV Stick',m:'Débutant · 5 min',h:'#tuto-fire-tv',i:0},
 {c:'Boîtier',t:'Android TV & Box',m:'Débutant · 4 min',h:'#tuto-android-tv',i:0},
 {c:'Apple',t:'Apple TV',m:'Débutant · 3 min',h:'#tuto-apple-tv',i:0},
@@ -3269,11 +3258,11 @@ function renderTuto(id){const d=DEV.find(x=>x.id===id)||DEV[0];
  $('#dhead').innerHTML=`<div><span class="beye">Tutoriels</span><h1>${esc(d.n)}</h1><p>${esc(d.s)} · ${d.items.length} tutoriel${d.items.length>1?'s':''}</p></div>${DIMG[d.k]?`<img class="dhim" src="img/${DIMG[d.k]}.webp" alt="">`:dIco(d.k,84)}`;
  $('#tlist').innerHTML=d.items.map((it,i)=>`<details class="card tut"${i===openIdx?' open':''}><summary><span class="num">${i+1}</span><span><b>${esc(it.t)}</b><span class="m">${esc(it.m)}</span></span><svg class="cv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
  <div class="tbody"><div><button class="vid vid2" data-video aria-label="Lire la vidéo : ${esc(it.t)}"><img class="tvlogo" src="logo-oplitv.png" alt=""><span class="tvp"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><small>Vidéo · ${esc(it.m)}</small></button>${it.tip?`<p class="tip2">${esc(it.tip)}</p>`:''}</div>
- <div><ol class="stp2">${it.st.map(([b,t])=>`<li><div><b>${esc(b)}</b>${t?`<span>${esc(t)}</span>`:''}</div></li>`).join('')}</ol>
+ <div><ol class="stp2">${it.st.map(([b,t])=>`<li><div><b>${esc(b)}</b>${t?`<span>${esc(t)}</span>`:''}</div></li>`).join('')}</ol>${it.mac?`<div class="tmac"><span class="tmac-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="tmac-t"><b>Dernière étape</b><small>Demandez l'activation de votre adresse MAC dans votre espace.</small></span><button type="button" class="tmac-b" data-macgo>Demander</button></div>`:''}
  <div class="tact"><a class="btn pri" href="#acces">Générer une nouvelle URL</a><a class="btn" href="https://wa.me/33749194919" target="_blank" rel="noopener">Besoin d'aide ? WhatsApp</a></div></div></div></details>`).join('');
 
  $('#odevs').innerHTML=DEV.filter(x=>x!==d).slice(0,4).map(devCard).join('');openIdx=0;
- $$('#v-tuto [data-video]').forEach(b=>b.addEventListener('click',()=>say('Vidéo à brancher : votre lien YouTube ou fichier vidéo')));}
+ $$('#v-tuto [data-video]').forEach(b=>b.addEventListener('click',()=>say('Vidéo à brancher : votre lien YouTube ou fichier vidéo')));$$('#tlist [data-macgo]').forEach(b=>b.addEventListener('click',()=>window.openConseiller&&openConseiller('mac')));}
 $$('#v-tutoriels [data-video],#v-home [data-video]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();say('Vidéo à brancher : votre lien YouTube ou fichier vidéo');
 }));
 /* Conseiller OPLI : bulle de chat (sujets, activation adresse MAC, support, tutoriels)
@@ -3991,6 +3980,12 @@ html.dark .tsrch{background:rgba(255,255,255,.08)!important}
  .tban .tb-img{height:140px!important}.tban .tb-in h1{font-size:28px!important}.tban .tb-in{margin-top:-18px!important}
  .tact{grid-template-columns:1fr!important}.tact .btn{font-size:14px!important;padding:12px!important}
 }
+
+/* ---------- Tutoriels : dernière étape activation MAC ---------- */
+.tmac{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 12px 12px 14px;border-radius:16px;background:linear-gradient(135deg,#25364b 0%,#1b2230 100%);color:#fff}
+.tmac-i{flex:none;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#3a8dff,#0060df)}
+.tmac-t{flex:1;min-width:0}.tmac-t b{display:block;font-size:14.5px}.tmac-t small{display:block;font-size:13px;color:rgba(255,255,255,.72);line-height:1.35}
+.tmac-b{flex:none;border:none;border-radius:999px;background:#fff;color:#1d1d1f;padding:9px 16px;font-size:14px;font-weight:600}.tmac-b:hover{background:#e8f1ff}
 
 </style>
 </body>
