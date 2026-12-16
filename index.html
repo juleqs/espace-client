@@ -63,7 +63,7 @@ img.mk{filter:none!important}
 @media(max-width:900px){.pl>img.mk{width:62%;bottom:-34%;opacity:.55}.pcard>img.mk{width:40%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="preload" as="image" href="film-f1.webp" type="image/webp">
+<link rel="preload" as="image" href="img/films/f1.webp" type="image/webp">
 <script>
 /* Connexion : tant qu'aucune session n'est ouverte, l'écran de connexion s'affiche (démo : sessionStorage). */
 (function(){var e=null;try{e=sessionStorage.getItem('opli_email');}catch(x){}
@@ -151,13 +151,13 @@ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);height:28px;font-s
 <div class="lg-top"><img src="logo-oplitv.png" alt="OPLI TV"><span class="lg-badge">Espace client</span></div>
 <div class="lg-in">
 <span class="lg-eye">Connexion</span>
-<h1 id="lgh">Votre espace<br>vous attend<span>.</span></h1>
-<p class="lg-lead">Connectez-vous avec l'adresse e-mail de votre commande et retrouvez vos accès, vos tutoriels et votre assistance.</p>
+<h1 id="lgh">Votre espace<br>client<span>.</span></h1>
+<p class="lg-lead">Connectez-vous avec votre adresse e-mail.</p>
 <div class="lg-step" id="lg1">
 <p class="lg-note" id="lgexp" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle
 cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Votre session a expiré. Reconnectez-vous pour continuer.</p>
 <form id="lgf1" novalidate>
-<label class="lg-lab" for="lgmail">Adresse e-mail de votre commande</label>
+<label class="lg-lab" for="lgmail">Adresse e-mail</label>
 <div class="lg-f"><input class="lg-inp" id="lgmail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
 <p class="lg-hint" id="lgh1">Nous vous envoyons un code à 6 chiffres. Aucun mot de passe à retenir.</p>
 <button class="lg-go" type="submit">Recevoir mon code <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -188,19 +188,19 @@ aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><h2>Bienvenue !</
 </section>
 <section class="lg-r" aria-label="OPLI TV">
 <div class="lg-sc" data-lgcar>
-<div class="hsl on"><img src="film-f1.webp" alt="" decoding="async" style="--op:72% 22%;--opm:69% 18%"></div>
-<div class="hsl"><img src="film-dark-knight.webp" alt="" decoding="async" loading="lazy" style="--op:62% 50%;--opm:58% 50%"></div>
-<div class="hsl"><img src="film-desert-orange.webp" alt="" decoding="async" loading="lazy" style="--op:50% 50%;--opm:50% 45%"></div>
-<div class="hsl"><img src="film-dune.webp" alt="" decoding="async" loading="lazy" style="--op:50% 40%;--opm:52% 40%"></div>
-<div class="hsl"><img src="film-spider-man.webp" alt="" decoding="async" loading="lazy" style="--op:66% 42%;--opm:62% 40%"></div>
-<div class="hsl"><img src="film-dragons.webp" alt="" decoding="async" loading="lazy" style="--op:58% 50%;--opm:56% 45%"></div>
+<div class="hsl on"><img src="img/films/f1.webp" alt="" decoding="async" style="--op:72% 22%;--opm:69% 18%"></div>
+<div class="hsl"><img src="img/films/dark-knight.webp" alt="" decoding="async" loading="lazy" style="--op:62% 50%;--opm:58% 50%"></div>
+<div class="hsl"><img src="img/films/desert-orange.webp" alt="" decoding="async" loading="lazy" style="--op:50% 50%;--opm:50% 45%"></div>
+<div class="hsl"><img src="img/films/dune.webp" alt="" decoding="async" loading="lazy" style="--op:50% 40%;--opm:52% 40%"></div>
+<div class="hsl"><img src="img/films/spider-man.webp" alt="" decoding="async" loading="lazy" style="--op:66% 42%;--opm:62% 40%"></div>
+<div class="hsl"><img src="img/films/dragons.webp" alt="" decoding="async" loading="lazy" style="--op:58% 50%;--opm:56% 45%"></div>
 </div>
 <span class="lg-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Films
 · Séries · Sport</span>
 <img class="lg-logo" src="logo-oplitv.png" alt="" aria-hidden="true">
-<div class="lg-txt"><small>Ce soir sur OPLI TV</small>
-<h2>Le cinéma,<br>chez vous<span>.</span></h2>
-<p>Films, séries, sport et chaînes en direct : tout votre univers, prêt en un instant.</p>
+<div class="lg-txt"><small>OPLI TV</small>
+<h2>Tout votre<br>divertissement<span>.</span></h2>
+<p>Films, séries, sport et chaînes en direct, réunis au même endroit.</p>
 <div class="lg-pts"><span><i></i>Mes accès</span><span><i></i>Tutoriels</span><span><i></i>Assistance</span></div></div>
 </section>
 </div>
@@ -218,7 +218,7 @@ function step(k){['#lg1','#lg2','#lg3'].forEach(function(s,j){$(s).hidden=j!==k}
 function timer(){var b=$('#lgre');t=30;b.disabled=true;clearInterval(tm);b.textContent='Renvoyer le code (30 s)';tm=setInterval(function(){t--;if(t<=0){clearInterval(tm);b.disabled=false;
 b.textContent='Renvoyer le code';}else b.textContent='Renvoyer le code ('+t+' s)';},1000);}
 $('#lgf1').addEventListener('submit',function(e){e.preventDefault();var v=mail.value.trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){mail.classList.add('err');h1.classList.add('err');h1.textContent="Entrez l'adresse e-mail utilisée pour votre commande.";mail.focus();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){mail.classList.add('err');h1.classList.add('err');h1.textContent="Entrez une adresse e-mail valide.";mail.focus();
 return;}
  mail.classList.remove('err');h1.classList.remove('err');var b=this.querySelector('.lg-go');b.disabled=true;b.firstChild.textContent='Envoi du code… ';
  setTimeout(function(){b.disabled=false;b.firstChild.textContent='Recevoir mon code ';email=v;$('#lgto').textContent=v;step(1);otp.forEach(function(x){x.value='';x.classList.remove('f')}
@@ -261,7 +261,7 @@ font-weight:600;text-align:center}
 .urlbar .ar{transition:transform .2s}
 @media(max-width:560px){.urlbar{font-size:13px}.urlbar .um{display:none}}
 </style>
-<a class="urlbar" href="#acces"><span class="dt"></span><span>Générez une nouvelle URL de connexion ici</span><span class="um">· mêmes identifiants</span><svg class="ar" width="15"
+<a class="urlbar" href="#acces"><img class="ubg" src="img/identifiants.webp" alt="" aria-hidden="true"><span class="dt"></span><span class="ut"><span class="uq">Votre playlist ne fonctionne plus ? </span><b>Générez une nouvelle URL</b><span class="us"> · mêmes identifiants, en un clic</span></span><span class="ucta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>Générer</span><span class="um">· mêmes identifiants</span><svg class="ar" width="15"
 height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
 
@@ -308,7 +308,7 @@ href="#tutoriels" data-t="tutoriels"><svg width="17" height="17" viewBox="0 0 24
 aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Tutoriels</span></a><a href="#avenir" data-t="avenir"><svg
 width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path
 d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>À venir</span></a><a href="#depannage" data-t="depannage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Dépannage</span></a><a
+stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 0 1 7 0v5.5a3.5 3.5 0 0 1-7 0z"/><path d="M12 10v8M4 13h4.5M15.5 13H20M5 8.5l3.5 1.5M19 8.5 15.5 10M5.5 19l3-1.8M18.5 19l-3-1.8M9.5 5.6 8 4M14.5 5.6 16 4"/></svg><span>Bug</span></a><a
 href="#parrainage" data-t="parrainage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
 aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7H8.5a2.25 2.25 0 1 1 0-4.5C11 2.5 12 7 12 7zm0 0h3.5a2.25 2.25 0 1 0 0-4.5C13 2.5 12 7 12 7z"/></svg><span>Parrainage</span></a></nav>
 <div class="hd-r">
@@ -325,7 +325,7 @@ href="#tutoriels" data-t="tutoriels"><svg width="21" height="21" viewBox="0 0 24
 aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Tutos</span></a><a href="#avenir" data-t="avenir"><svg width="21"
 height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path
 d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>À venir</span></a><a href="#depannage" data-t="depannage"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Dépannage</span></a><a
+stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 0 1 7 0v5.5a3.5 3.5 0 0 1-7 0z"/><path d="M12 10v8M4 13h4.5M15.5 13H20M5 8.5l3.5 1.5M19 8.5 15.5 10M5.5 19l3-1.8M18.5 19l-3-1.8M9.5 5.6 8 4M14.5 5.6 16 4"/></svg><span>Bug</span></a><a
 href="#parrainage" data-t="parrainage"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
 aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7H8.5a2.25 2.25 0 1 1 0-4.5C11 2.5 12 7 12 7zm0 0h3.5a2.25 2.25 0 1 0 0-4.5C13 2.5 12 7 12 7z"/></svg><span>Parrainage</span></a></nav>
 
@@ -408,21 +408,21 @@ font-size:14px}.stat{font-size:13px}.stat .lg{display:none}}
 <div class="hero-in">
 <p class="hi">Bonjour<span class="qd">, bienvenue dans</span><span class="qm">,</span></p>
 <h1 class="h1" id="h1">Mon espace<span>.</span></h1>
-<p class="lead"><span class="qd">Vos accès, le dépannage et les tutoriels.</span><span class="qm">Vos accès et votre assistance.</span></p>
+<p class="lead"><span class="qd">Vos accès, l'aide et les tutoriels.</span><span class="qm">Vos accès et votre assistance.</span></p>
 <div class="ctas">
 <a href="#acces" class="btn pri"><span class="qd">Mes identifiants</span><span class="qm">Identifiants</span></a>
 <a href="#abonnement" class="btn gl"><span class="qd">Mon abonnement</span><span class="qm">Abonnement</span></a>
-<a href="#depannage" class="btn gl hdep">Dépannage</a>
+<a href="#depannage" class="btn gl hdep">Bug</a>
 <a href="#tutoriels" class="btn gl htut">Tutoriels</a>
 </div>
 </div>
 <div class="hsc" id="hsc" aria-roledescription="carrousel" aria-label="Aperçu des programmes">
-<div class="hsl on" data-c="Film"><img src="film-f1.webp" alt="" fetchpriority="high" decoding="async" style="--op:72% 22%;--opm:69% 18%"></div>
-<div class="hsl" data-c="Film"><img src="film-dark-knight.webp" alt="" loading="lazy" decoding="async" style="--op:62% 50%;--opm:58% 50%"></div>
-<div class="hsl" data-c="Film"><img src="film-desert-orange.webp" alt="" loading="lazy" decoding="async" style="--op:50% 50%;--opm:50% 45%"></div>
-<div class="hsl" data-c="Film"><img src="film-dune.webp" alt="" loading="lazy" decoding="async" style="--op:50% 40%;--opm:52% 40%"></div>
-<div class="hsl" data-c="Film"><img src="film-spider-man.webp" alt="" loading="lazy" decoding="async" style="--op:66% 42%;--opm:62% 40%"></div>
-<div class="hsl" data-c="Animation"><img src="film-dragons.webp" alt="" loading="lazy" decoding="async" style="--op:58% 50%;--opm:56% 45%"></div>
+<div class="hsl on" data-c="Film"><img src="img/films/f1.webp" alt="" fetchpriority="high" decoding="async" style="--op:72% 22%;--opm:69% 18%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/dark-knight.webp" alt="" loading="lazy" decoding="async" style="--op:62% 50%;--opm:58% 50%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/desert-orange.webp" alt="" loading="lazy" decoding="async" style="--op:50% 50%;--opm:50% 45%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/dune.webp" alt="" loading="lazy" decoding="async" style="--op:50% 40%;--opm:52% 40%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/spider-man.webp" alt="" loading="lazy" decoding="async" style="--op:66% 42%;--opm:62% 40%"></div>
+<div class="hsl" data-c="Animation"><img src="img/films/dragons.webp" alt="" loading="lazy" decoding="async" style="--op:58% 50%;--opm:56% 45%"></div>
 <img class="hlogo" src="logo-oplitv.png" alt="" aria-hidden="true">
 
 <div class="hctl"><span class="hprog" id="hprog"></span><button class="hpause" id="hpause" type="button" aria-label="Mettre l'animation en pause" aria-pressed="false"><svg
@@ -446,7 +446,7 @@ d="M11 5 6 9H3v6h3l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg></span>
 <div class="tg">
 <a class="tgb" href="#" data-soon="Lien du canal Telegram à ajouter">
 <span class="tgi"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6l3-15c.2-1-.8-1.7-1.5-1.1zM9.6 14.3l8.2-7.2-6.4 8.3-.3 3.1z"/></svg></span>
-<span><h3>Rejoignez le canal officiel Opli</h3><p>Dernières mises à jour, exclus et nouveautés.</p></span>
+<span><h3>Le canal officiel OPLI TV</h3><p>Mises à jour, exclus et nouveautés.</p></span>
 <span class="btn">Rejoindre<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-left:6px"><path
 d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
 </a>
@@ -536,10 +536,9 @@ font-size:12.5px;font-weight:600}
 <section class="sec" id="abo" aria-labelledby="hab">
 <div class="sec-head"><h2 class="h2" id="hab">Abonnement</h2></div>
 <div class="av2">
-<div class="pc2"><img src="cinema-salle.webp" alt="" loading="lazy"><span class="tag2">Formule 12 mois</span><h3>Mon abonnement</h3><p>Renouvelez ou demandez votre date
-d'expiration en un message.</p>
+<div class="pc2"><img src="img/cinema-salle.webp" alt="" loading="lazy"><span class="tag2">Formule 12 mois</span><h3>Mon abonnement</h3><p>Votre formule et votre date d'expiration, en un coup d'œil.</p>
 <div class="pbtns"><a class="btn" data-wa="ren" href="https://wa.me/33749194919" target="_blank" rel="noopener">Renouveler</a><a class="btn gl2" href="#abonnement">Mon abonnement</a></div></div>
-<a href="#parrainage" class="pc2"><img src="parrainage.webp" alt="" loading="lazy" style="object-position:55% 60%"><span class="tag2">Par filleul validé</span><h3>Parrainage</h3><p>Invitez
+<a href="#parrainage" class="pc2"><img src="img/parrainage.webp" alt="" loading="lazy" style="object-position:55% 60%"><span class="tag2">Par filleul validé</span><h3>Parrainage</h3><p>Invitez
 un proche : 15 € ou 2 mois offerts.</p><div class="pbtns"><span class="btn">Inviter un proche</span></div></a>
 </div>
 </section>
@@ -646,10 +645,9 @@ align-items:center;justify-content:center}
 </style>
 <section class="sec" id="bug" aria-labelledby="hb">
 <section class="dban" aria-labelledby="hb">
-<img class="db-img" src="hero.webp" alt="" loading="lazy" decoding="async">
+<img class="db-img" src="img/hero.webp" alt="" loading="lazy" decoding="async">
 <img class="tb-logo" src="logo-oplitv.png" alt="" aria-hidden="true">
-<div class="db-in"><h1 id="hb">Corriger un bug<span>.</span></h1><p class="db-l">Retrouvez le bon chemin, étape par étape.</p><p class="db-s">Choisissez le souci rencontré,
-puis votre appareil. Les vérifications s'adaptent automatiquement.</p></div>
+<div class="db-in"><h1 id="hb">Corriger un bug<span>.</span></h1><p class="db-l">Trois étapes, et c'est réglé.</p></div>
 <div class="db-chk" aria-hidden="true">
 <div class="dr" data-k="0"><i></i><b>Connexion internet</b><small data-ok="OK">En attente</small></div>
 <div class="dr" data-k="1"><i></i><b>Identifiants</b><small data-ok="Validés">En attente</small></div>
@@ -662,7 +660,7 @@ puis votre appareil. Les vérifications s'adaptent automatiquement.</p></div>
 <button class="stp" data-s="2" role="listitem"><i>2</i><span class="lf">Votre appareil</span><span class="ls">Appareil</span></button>
 <button class="stp" data-s="3" role="listitem"><i>3</i><span class="lf">Les vérifications</span><span class="ls">Vérifications</span></button>
 </div>
-<div class="wq1" id="wq1"><h2>Que se passe-t-il ?</h2><p>Choisissez le souci rencontré. Les vérifications s'adaptent à votre appareil.</p></div>
+<div class="wq1" id="wq1"><h2>Que se passe-t-il ?</h2></div>
 <div id="wiz"></div>
 </section>
 </div>
@@ -729,18 +727,18 @@ font-size:12.5px;font-weight:600}
 }
 </style>
 <section class="tban" aria-labelledby="htut">
-<img class="tb-img" src="tutoriels-banner.webp" alt="" loading="lazy" decoding="async">
+<img class="tb-img" src="img/tutoriels-banner.webp" alt="" loading="lazy" decoding="async">
 <img class="tb-logo" src="logo-oplitv.png" alt="" aria-hidden="true">
 <div class="tb-in"><span class="tb-eye">Tutoriels</span><h1 id="htut">Tutoriels vidéo<span>.</span></h1><p>Configurez OpliTV sur tous vos appareils grâce à nos guides simples
 et rapides.</p></div>
 </section>
-<label class="srch tsrch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path
-d="m20 20-3.5-3.5"/></svg><input id="tq" type="search" placeholder="Rechercher un tutoriel…" aria-label="Rechercher un tutoriel"></label>
-<div class="res" id="tres"></div>
-<div class="tvh"><div><span class="tv-eye">Installation</span><h2>Tous les tutoriels</h2><p>Faites glisser pour parcourir les guides, ou choisissez une catégorie.</p></div><div
+<div class="tvh"><div><span class="tv-eye">Installation</span><h2>Tutoriels vidéo</h2><p>Faites glisser horizontalement pour parcourir tous les guides.</p></div><div
 class="tv-nav"><span id="tvn"></span><button type="button" class="tvb" id="tvp" aria-label="Tutoriels précédents"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
 stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="tvb" id="tvx" aria-label="Tutoriels suivants"><svg
 width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+<label class="srch tsrch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path
+d="m20 20-3.5-3.5"/></svg><input id="tq" type="search" placeholder="Rechercher un tutoriel…" aria-label="Rechercher un tutoriel"></label>
+<div class="res" id="tres"></div>
 <div class="tchips" id="tchips" role="group" aria-label="Filtrer les tutoriels"></div>
 <div class="tvr" id="tvr"></div>
 <div class="devs" id="devs" hidden></div>
@@ -836,7 +834,7 @@ calc(100vh - 330px));min-height:520px}
 <section class="sec ast" aria-labelledby="hast">
 <div class="pr-h"><h1 id="hast">Assistance<span>.</span></h1><p>Une question, un souci, un diagnostic : on s'en occupe.</p></div>
 <section class="aban">
-<img class="ab-img" src="assistance.webp" alt="" loading="lazy" decoding="async">
+<img class="ab-img" src="img/assistance.webp" alt="" loading="lazy" decoding="async">
 <img class="tb-logo" src="logo-oplitv.png" alt="" aria-hidden="true">
 <div class="ab-in"><span class="tb-eye">Support officiel</span>
 <h2>Contactez-nous sur Telegram</h2>
@@ -935,7 +933,7 @@ flex-shrink:0;line-height:1}
 <section class="sec acc3" id="acces" aria-labelledby="ha">
 <div class="pr-h"><h1 id="ha">Mes accès<span>.</span></h1><p>Retrouvez les informations à saisir dans votre application.</p></div>
 <section class="uban">
-<img class="ub-img" src="identifiants.webp" alt="" loading="lazy" decoding="async">
+<img class="ub-img" src="img/identifiants.webp" alt="" loading="lazy" decoding="async">
 <img class="tb-logo" src="logo-oplitv.png" alt="" aria-hidden="true">
 <div class="ub-in"><span class="tb-eye">Nouvelle URL de connexion</span>
 <h2>Générer une nouvelle URL<span>.</span></h2><p>Mêmes identifiants. Votre playlist ne fonctionne plus ? Une nouvelle adresse en un clic.</p>
@@ -946,11 +944,11 @@ actuelle</small><code class="cururl">http://opli4k.pro</code></span></div></div>
 <div class="aseg" role="tablist" aria-label="Type d'application"><button type="button" role="tab" aria-selected="true" data-t="x">Android / iOS</button><button type="button"
 role="tab" aria-selected="false" data-t="s">Samsung / LG</button></div>
 <div class="ag3">
-<div class="g3-h"><h3>Mes identifiants</h3><button type="button" class="tlink" data-reveal>Afficher</button></div>
+<div class="g3-h"><h3>Mes identifiants</h3><button type="button" class="tlink" data-reveal>Tout afficher</button></div>
 <div class="g3">
 <div class="arow r3" data-for="x s"><span class="al">Serveur</span><code class="cururl v3">http://opli4k.pro</code><button type="button" class="tcopy" data-cp="url">Copier</button></div>
-<div class="arow r3" data-for="x s"><span class="al">Utilisateur</span><span class="mask v3" data-mask></span><button type="button" class="tcopy" data-cp="id">Copier</button></div>
-<div class="arow r3" data-for="x s"><span class="al">Mot de passe</span><span class="mask v3" data-mask></span><button type="button" class="tcopy" data-cp="id">Copier</button></div>
+<div class="arow r3 idr" data-for="x s"><span class="al">Utilisateur</span><span class="mask v3" data-mask></span><code class="v3 idt" data-idv="user"></code><button type="button" class="ieye" data-eye aria-label="Afficher l'utilisateur" aria-pressed="false"><svg class="eo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ec" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="tcopy" data-cpv="user">Copier</button></div>
+<div class="arow r3 idr" data-for="x s"><span class="al">Mot de passe</span><span class="mask v3" data-mask></span><code class="v3 idt" data-idv="pass"></code><button type="button" class="ieye" data-eye aria-label="Afficher le mot de passe" aria-pressed="false"><svg class="eo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ec" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="tcopy" data-cpv="pass">Copier</button></div>
 </div>
 <p class="g3-f" id="ahint">Copiez l'adresse complète, y compris http://, telle qu'elle est affichée.</p>
 <section class="rnw" aria-labelledby="hrnw">
@@ -987,23 +985,11 @@ d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Date ajoutée à votre compte</
 <a class="tlink exq" href="#assistance" data-req="exp">Un problème avec votre date d'expiration ? Faites-le-nous savoir <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
 stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 </div>
-<div class="chg">
+<div class="chg chg2">
 <h3>Changer l'URL dans votre application</h3>
-<ol class="cs4">
-<li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
-d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></i><div><b>Générez et copiez la nouvelle URL</b><span>Mêmes identifiants.</span><button type="button" class="tlink"
-data-gen>Générer maintenant <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></li>
-<li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect
-x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><div><b>Ouvrez votre application</b><span>IBO Player, Smarters… puis la playlist ou le profil
-OPLI TV.</span></div></li>
-<li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
-d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg></i><div><b>Remplacez l'adresse du serveur</b><span
-class="cs-sw"><code>http://opli4k.pro</code>→<code class="nw">nouvelle URL</code></span></div></li>
-</ol>
-<a class="cs-tuto" href="#tuto-url" data-open-url><span class="cs-th"><img src="logo-oplitv.png" alt=""><i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path
-d="M7 4.5v15l13-7.5z"/></svg></i></span><span class="rt"><b>Voir le tutoriel vidéo</b><small>Changer l'URL de sa playlist · 2 min</small></span><svg width="14" height="14"
-viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<p class="chg-p">Une nouvelle URL ? Regardez le tutoriel : on vous montre où la remplacer, en 2 minutes. Vos identifiants restent les mêmes.</p>
+<a class="ctut" href="#tuto-url" data-open-url><span class="ctut-th"><span class="tvtag">URL</span><img class="tvlogo" src="logo-oplitv.png" alt=""><span class="tvp"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></span><span class="ctut-tx"><span><b>Changer l'URL de connexion</b><small>Débutant · 2 min</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<button type="button" class="ctut-gen" data-gen><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>Générer une nouvelle URL</button>
 </div>
 </div>
 <p class="anote">Adresses d'exemple pour la démo.</p>
@@ -1057,12 +1043,12 @@ transparent 0%,rgba(0,0,0,.35) 35%,#000 80%);mask-image:linear-gradient(90deg,tr
 <div class="pr-h"><h1 id="habo">Mon abonnement<span>.</span></h1><p>Votre formule, votre date d'expiration et vos raccourcis.</p></div>
 <section class="ab-h" aria-label="Résumé de l'abonnement">
 <div class="ab-sc" data-car="abonnement" aria-roledescription="carrousel" aria-label="Aperçu des programmes">
-<div class="hsl on" data-c="Film"><img src="film-f1.webp" alt="" decoding="async" style="--op:72% 22%;--opm:69% 18%"></div>
-<div class="hsl" data-c="Film"><img src="film-dark-knight.webp" alt="" loading="lazy" decoding="async" style="--op:62% 50%;--opm:58% 50%"></div>
-<div class="hsl" data-c="Film"><img src="film-desert-orange.webp" alt="" loading="lazy" decoding="async" style="--op:50% 50%;--opm:50% 45%"></div>
-<div class="hsl" data-c="Film"><img src="film-dune.webp" alt="" loading="lazy" decoding="async" style="--op:50% 40%;--opm:52% 40%"></div>
-<div class="hsl" data-c="Film"><img src="film-spider-man.webp" alt="" loading="lazy" decoding="async" style="--op:66% 42%;--opm:62% 40%"></div>
-<div class="hsl" data-c="Animation"><img src="film-dragons.webp" alt="" loading="lazy" decoding="async" style="--op:58% 50%;--opm:56% 45%"></div>
+<div class="hsl on" data-c="Film"><img src="img/films/f1.webp" alt="" decoding="async" style="--op:72% 22%;--opm:69% 18%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/dark-knight.webp" alt="" loading="lazy" decoding="async" style="--op:62% 50%;--opm:58% 50%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/desert-orange.webp" alt="" loading="lazy" decoding="async" style="--op:50% 50%;--opm:50% 45%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/dune.webp" alt="" loading="lazy" decoding="async" style="--op:50% 40%;--opm:52% 40%"></div>
+<div class="hsl" data-c="Film"><img src="img/films/spider-man.webp" alt="" loading="lazy" decoding="async" style="--op:66% 42%;--opm:62% 40%"></div>
+<div class="hsl" data-c="Animation"><img src="img/films/dragons.webp" alt="" loading="lazy" decoding="async" style="--op:58% 50%;--opm:56% 45%"></div>
 </div>
 <div class="ab-ctl"><span class="hprog"></span><button class="hpause" type="button" aria-label="Mettre l'animation en pause" aria-pressed="false"><svg class="ip" width="12"
 height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg
@@ -1083,19 +1069,19 @@ aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.
 </section>
 <h2 class="ab-sh">Raccourcis<span>.</span></h2>
 <nav class="ab-l" aria-label="Raccourcis">
-<a class="ab-r" href="#acces"><img src="identifiants.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="ab-t"><b>Mes identifiants</b><small>Copier
+<a class="ab-r" href="#acces"><img src="img/identifiants.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="ab-t"><b>Mes identifiants</b><small>Copier
 mes accès</small></span><span class="ab-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
 aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-<a class="ab-r" href="#depannage"><img src="bug.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ab-t"><b>Corriger un bug</b><small>Diagnostic
+<a class="ab-r" href="#depannage"><img src="img/bug.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ab-t"><b>Corriger un bug</b><small>Diagnostic
 guidé</small></span><span class="ab-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
 aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-<a class="ab-r" href="#avenir"><img src="cinema-salle.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="ab-t"><b>Nouveautés</b><small>Films
+<a class="ab-r" href="#avenir"><img src="img/cinema-salle.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="ab-t"><b>Nouveautés</b><small>Films
 et séries du catalogue</small></span><span class="ab-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
 stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-<a class="ab-r" href="#assistance" data-req="film"><img src="tutoriels.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="ab-t"><b>Demander
+<a class="ab-r" href="#assistance" data-req="film"><img src="img/tutoriels.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span class="ab-t"><b>Demander
 un film / série</b><small>Un titre manque ?</small></span><span class="ab-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-<a class="ab-r" href="#parrainage"><img src="parrainage.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="ab-t"><b>Parrainage</b><small>Accéder
+<a class="ab-r" href="#parrainage"><img src="img/parrainage.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="ab-t"><b>Parrainage</b><small>Accéder
 à mon espace dédié</small></span><span class="ab-a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
 stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </nav>
@@ -1178,11 +1164,11 @@ letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.14)}
 <p class="demo">Programme d'exemple pour la démo.</p>
 </header>
 <div class="car" id="car" aria-roledescription="carrousel">
-<div class="sl on"><img src="cinema-salle.webp" alt=""><div class="sl-in"><span class="kick">À ne pas manquer · Prochaines 24 h · beIN Sports 1</span><h2>Sochaux / Montpellier</h2><p>Ce
+<div class="sl on"><img src="img/cinema-salle.webp" alt=""><div class="sl-in"><span class="kick">À ne pas manquer · Prochaines 24 h · beIN Sports 1</span><h2>Sochaux / Montpellier</h2><p>Ce
 soir à 21:00, en direct.</p><a class="btn" href="#" style="color:var(--ink)">Voir le programme</a></div></div>
-<div class="sl"><img class="mk" src="hero-scene.webp" alt=""><div class="sl-in"><span class="kick">Soirée spéciale · Canal+</span><h2>En aparté</h2><p>Programme · mar.
+<div class="sl"><img class="mk" src="img/hero-scene.webp" alt=""><div class="sl-in"><span class="kick">Soirée spéciale · Canal+</span><h2>En aparté</h2><p>Programme · mar.
 15 déc. · 20:32 – 21:10</p><a class="btn" href="#" style="color:var(--ink)">Voir le programme</a></div></div>
-<div class="sl"><img class="mk" src="tv-home.png" alt="" style="object-fit:contain;object-position:right center;filter:brightness(.8)!important"><div class="sl-in"><span
+<div class="sl"><img class="mk" src="img/tv-home.png" alt="" style="object-fit:contain;object-position:right center;filter:brightness(.8)!important"><div class="sl-in"><span
 class="kick">Film · TF1</span><h2>Le Noël de Monsieur Hubert</h2><p>Lun. 14 déc. · 21:10</p><a class="btn" href="#" style="color:var(--ink)">Voir le programme</a></div></div>
 <div class="dots" id="dots"></div>
 </div>
@@ -1264,7 +1250,7 @@ transition:border-color .15s,background .15s}
 <section class="sec pr3" aria-labelledby="hpar">
 <div class="pr-h"><h1 id="hpar">Parrainage<span>.</span></h1><p>Invitez vos proches et profitez d'une récompense au choix.</p></div>
 <section class="pban">
-<img class="pb-img" src="parrainage.webp" alt="" loading="lazy" decoding="async">
+<img class="pb-img" src="img/parrainage.webp" alt="" loading="lazy" decoding="async">
 <img class="tb-logo" src="logo-oplitv.png" alt="" aria-hidden="true">
 <div class="pb-in"><span class="tb-eye">Offre parrainage</span>
 <h2>15 € <small>ou</small> <em>2 mois offerts</em></h2><p>Pour chaque parrainage validé</p>
@@ -1280,10 +1266,8 @@ stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/
 aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>Mon lien
 de parrainage</h3><p>Partagez votre lien et choisissez votre récompense.</p></div></div>
 <div class="plink"><span id="plk">https://oplitv.fr/parrainage/…</span><button type="button" class="btn pri" id="pcopy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copier
-le lien</span></button></div>
+stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copier l'invitation</span></button></div>
 <div class="pcode"><span class="pcb">-10 %</span><div><b>Votre filleul profite de -10 %</b><span>avec le code <code>OPLI10</code>, déjà inclus dans votre message.</span></div></div>
-<div class="pprev"><small>Aperçu du message</small><p id="pmsgv"></p></div>
 <div class="pshr"><span>Partager sur</span>
 <a class="psb" id="psw" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25d366"/><path
 fill="#fff" d="M17.3 14.5c-.3.8-1.5 1.4-2.1 1.5-.5.1-1.2.1-1.9-.1-.5-.2-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l1 2.3c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.4 0 .1 0 .7-.3 1.4z"/></svg>WhatsApp</a>
@@ -1304,10 +1288,9 @@ aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><
 </div>
 </div>
 <div class="pdos" id="pdos">
-<div class="pseg" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="suivi">Suivi de mes dossiers</button><button type="button" role="tab" aria-selected="false"
+<div class="pseg" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="suivi">Suivi de mon dossier</button><button type="button" role="tab" aria-selected="false"
 data-p="decl">Déclarer un filleul</button></div>
-<div class="ppan" id="pp-suivi"><div class="pdl" id="pdl"></div><p class="pnote">Les récompenses sont accordées après vérification et validation du dossier par notre équipe.
-Dossiers d'exemple pour la démo.</p></div>
+<div class="ppan" id="pp-suivi"><div class="pdl" id="pdl"></div><p class="pnote">Les récompenses sont accordées après vérification et validation du dossier par notre équipe.</p></div>
 <form class="ppan pdec" id="pp-decl" hidden novalidate>
 <p class="pdec-i">Un proche s'est abonné grâce à vous ? Déclarez-le ici : un dossier est créé et vous suivez chaque étape.</p>
 <div class="pfr"><label class="fld"><span>Nom du filleul</span><input id="pfn" autocomplete="off" placeholder="Prénom et nom"></label><label class="fld"><span>Téléphone ou
@@ -1330,10 +1313,15 @@ bancaire</button><button type="button" aria-pressed="false">Carte cadeau</button
 
 .ft a{color:#424245}.ft a:hover{text-decoration:underline}
 </style>
-<footer class="ft">
-<span><b style="color:var(--ink)">OPLI TV</b> · Espace client · oplitv.fr</span>
-<span>Support WhatsApp : <a href="https://wa.me/33749194919" target="_blank" rel="noopener">+33 7 49 19 49 19</a></span>
-<span><a href="#assistance">Besoin d'aide ?</a> · <a href="#" data-logout>Se déconnecter</a></span>
+<footer class="ft2">
+<div class="ft2-top">
+<div class="ft2-brand"><img src="logo-oplitv.png" alt="OPLI TV"><p>Films, séries, sport et chaînes en direct, réunis au même endroit.</p>
+<a class="ft2-tel" href="https://wa.me/33749194919" target="_blank" rel="noopener">+33 7 49 19 49 19</a></div>
+<nav class="ft2-col" aria-label="Mon espace"><b>Mon espace</b><a href="#acces">Mes accès</a><a href="#abonnement">Mon abonnement</a><a href="#parrainage">Parrainage</a></nav>
+<nav class="ft2-col" aria-label="Aide"><b>Aide</b><a href="#tutoriels">Tutoriels</a><a href="#depannage">Bug</a><a href="#assistance">Assistance</a></nav>
+<nav class="ft2-col" aria-label="Compte"><b>Compte</b><span class="ft2-mail"></span><a href="#" data-logout>Se déconnecter</a></nav>
+</div>
+<div class="ft2-bot"><span>© 2026 OPLI TV. Tous droits réservés.</span><span>oplitv.fr</span></div>
 </footer>
 </main>
 
@@ -1357,7 +1345,7 @@ padding:16px}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdh">
 <div class="md md4">
 <div class="m4-h"><button class="x" id="mdx" aria-label="Fermer"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
-aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3 id="mdh">Nouvelle URL</h3><p>Mêmes identifiants. Seule l'adresse du serveur change.</p></div>
+aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="m4-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><h3 id="mdh">Nouvelle URL</h3><p>Mêmes identifiants. Seule l'adresse du serveur change.</p></div>
 <div class="g3 m4c"><div class="r3"><span class="al">URL actuelle</span><code class="cururl v3">http://opli4k.pro</code></div></div>
 <div class="mseg m4seg" role="radiogroup" aria-label="Type de connexion"><button type="button" role="radio" aria-checked="true" data-m="std">Standard</button><button type="button"
 role="radio" aria-checked="false" data-m="vpn">VPN</button></div>
@@ -2710,10 +2698,10 @@ addEventListener('hashchange',route);
 document.fonts&&document.fonts.ready.then(place);
 
 /* Cartes photo */
-const ACTS=[['#acces','identifiants','Mes accès','Clés posées sur une table sombre'],['#depannage','bug','Dépannage','Carte électronique en réparation'],['#assistance','assistance',
+const ACTS=[['#acces','identifiants','Mes accès','Clés posées sur une table sombre'],['#depannage','bug','Bug','Carte électronique en réparation'],['#assistance','assistance',
 'Assistance','Casque audio'],['#tutoriels','tutoriels','Tutoriels','Clap de cinéma'],['#avenir','cinema-salle','À venir','Salle de cinéma'],['#parrainage','parrainage','Parrainage',
 'Poignée de main']];
-$('#acts').innerHTML=ACTS.map(([h,img,t,alt])=>`<a href="${h}" class="card act"><span class="ph"><img data-k="${img}" src="${img}.webp" alt="${esc(alt)}" loading="lazy" decoding="async"></span><span class="tx"><span><h3>${esc(t)}</h3><span class="go">Accéder<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></span></span></a>`).join('');
+$('#acts').innerHTML=ACTS.map(([h,img,t,alt])=>`<a href="${h}" class="card act"><span class="ph"><img data-k="${img}" src="img/${img}.webp" alt="${esc(alt)}" loading="lazy" decoding="async"></span><span class="tx"><span><h3>${esc(t)}</h3><span class="go">Accéder<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></span></span></a>`).join('');
 
 
 /* Points animés qui cachent l'URL */
@@ -2736,7 +2724,14 @@ const reMask=()=>masks.forEach(o=>{o.sp.stop();o.sp=Spoiler(o.m);});{let lw=0;co
 lw=w;reMask();}});ro.observe(masks[0].m);}addEventListener('hashchange',()=>setTimeout(()=>{if(view==='acces')reMask();},60));if(view==='acces')setTimeout(reMask,60);addEventListener('resize',
 ()=>{if(view==='acces')reMask();});
 $$('[data-cp="url"]').forEach(b=>b.addEventListener('click',()=>copyText($('.cururl').textContent,null)));
-$$('[data-cp="id"],[data-reveal]',card.closest('section')).forEach(b=>b.addEventListener('click',()=>openId()));
+/* Identifiants du client (production : injectés par le serveur selon l'e-mail connecté) */
+const IDS={user:window.OPLI_USER||'alex4821',pass:window.OPLI_PASS||'k7Pq92xL'};
+$$('[data-idv]',card).forEach(e=>e.textContent=IDS[e.dataset.idv]);
+const setRow=(r,on)=>{r.classList.toggle('shown',on);const b=$('[data-eye]',r);b.setAttribute('aria-pressed',on);};
+const syncAll=()=>{const all=$$('.idr',card).every(r=>r.classList.contains('shown'));$('[data-reveal]').textContent=all?'Tout masquer':'Tout afficher';if(!all)setTimeout(reMask,30);};
+$$('[data-eye]',card).forEach(b=>b.addEventListener('click',()=>{const r=b.closest('.idr');setRow(r,!r.classList.contains('shown'));syncAll();}));
+$('[data-reveal]').addEventListener('click',()=>{const all=$$('.idr',card).every(r=>r.classList.contains('shown'));$$('.idr',card).forEach(r=>setRow(r,!all));syncAll();});
+$$('[data-cpv]',card).forEach(b=>b.addEventListener('click',()=>copyText(IDS[b.dataset.cpv],b)));
 }
 /* Découvrir mes identifiants (pas encore relié au panel) */
 const idov=document.createElement('div');idov.className='ov';idov.id='idov';idov.setAttribute('role','dialog');idov.setAttribute('aria-modal','true');
@@ -2827,7 +2822,7 @@ a.target='_blank';a.rel='noopener';ex.appendChild(a);}
  if(anim){box.classList.add('flash');setTimeout(()=>box.classList.remove('flash'),1400);}}
 function sent(){box.classList.add('sent');bd.textContent='Vérification en cours';$('#exa').hidden=true;const s=$('#exs');s.hidden=false;$$('li',s).forEach((li,i)=>{li.style.animationDelay=(i*.12)+'s';
 });}
-const q=(location.search.match(/[?&]exp=(\d{4}-\d{2}-\d{2})/)||[])[1],iso=window.OPLI_EXPIRY||q;
+const q=(location.search.match(/[?&]exp=(\d{4}-\d{2}-\d{2})/)||[])[1],iso=window.OPLI_EXPIRY||q||'2027-03-14'; /* démo : date d'exemple */
 if(iso)showDate(iso,false);
 else{if(window.OPLI_EXP_REQ)sent();setTimeout(reSp,80);addEventListener('hashchange',()=>setTimeout(()=>{if(view==='acces')reSp();},80));addEventListener('resize',()=>{if(view==='acces')reSp();
 });
@@ -2838,6 +2833,7 @@ else{if(window.OPLI_EXP_REQ)sent();setTimeout(reSp,80);addEventListener('hashcha
    /* Démo : l'équipe saisit la date dans l'admin */
    setTimeout(()=>{const l=$$('#exs li');l[1].className='done';l[2].className='cur';setTimeout(()=>{l[2].className='done';setTimeout(()=>showDate('2027-03-14',true),700);}
 ,900);},7000);},700);});}}
+$$('.ft2-mail').forEach(e=>e.textContent=($('.me .mail')||{}).textContent?.trim()||'');
 /* Mon abonnement : résumé (e-mail, expiration synchronisée avec la carte de Mes accès) */
 {$$('.ab-mail').forEach(e=>e.textContent=($('.me .mail')||{}).textContent?.trim()||'');
 const sync=()=>{const x=$('#cdx'),v=$('#abexpv'),box=$('#exc');if(!x||!v)return;if(box.classList.contains('pend'))v.textContent=box.classList.contains('sent')?'Vérification en cours':'Savoir ma date';
@@ -2950,7 +2946,7 @@ let started=false;const go=()=>{if(view==='assistance'&&!started){started=true;a
 const ov=$('#ov'),alts=$('#alts');
 const NEW={std:['http://opli4k.live','http://opli4k.net','http://opli4k.top'],vpn:['http://vpn.opli4k.pro','http://vpn2.opli4k.pro','http://vpn3.opli4k.pro']};
 let mode='std';
-const renderAlts=gen=>{$('#m4next').hidden=!gen;alts.innerHTML=gen?'<div class="g3">'+NEW[mode].map((v,k)=>`<div class="r3 a4" style="animation-delay:${k*80}ms"><span class="al">${k===0?'Recommandée':'Option '+(k+1)}</span><code class="v3">${esc(v)}</code><button type="button" class="tcopy" data-v="${esc(v)}">Copier</button></div>`).join('')+'</div>':'';
+const renderAlts=gen=>{$('#m4next').hidden=!gen;alts.innerHTML=gen?'<div class="g3">'+NEW[mode].map((v,k)=>`<div class="r3 a4" style="animation-delay:${k*80}ms"><span class="al">${k===0?'Recommandée':'Secours '+k}</span><code class="v3">${esc(v)}</code><button type="button" class="tcopy" data-v="${esc(v)}">Copier</button></div>`).join('')+'</div>':'';
 $$('button[data-v]',alts).forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.v,b)));};
 $$('.mseg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.mseg button').forEach(x=>x.setAttribute('aria-checked',x===b));renderAlts(false);$('#mgo').hidden=false;
 $('#mbub').textContent=mode==='vpn'?"VPN : seulement en cas de blocage. Utile dans certaines régions, comme l'Espagne, l'Italie ou le Canada. Essaie d'abord Standard. Vérifie bien l'URL et garde tes mêmes identifiants.":"Essayez d'abord Standard.";
@@ -3014,32 +3010,34 @@ $$('#v-avenir a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventD
 let h=2166136261;for(const c of mail){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<8;i++){h=(Math.imul(h,
 1664525)+1013904223)>>>0;code+=A[(h>>>27)];}
 const link='https://oplitv.fr/parrainage/'+code,msg=`Je t'invite sur OPLI TV ! Si tu viens de ma part, tu as -10 % avec le code OPLI10 👉 ${link}`;
-$('#pmsgv').textContent=msg;$$('.pacc').forEach(e=>e.textContent=mail);
+$$('.pacc').forEach(e=>e.textContent=mail);
 $('#plk').textContent=link;
-$('#pcopy').addEventListener('click',e=>{copyText(link,null);const sp=$('span',e.currentTarget);sp.textContent='Lien copié';setTimeout(()=>sp.textContent='Copier le lien',
+$('#pcopy').addEventListener('click',e=>{copyText(msg,null);const sp=$('span',e.currentTarget);sp.textContent='Invitation copiée';setTimeout(()=>sp.textContent="Copier l'invitation",
 1800);});
 $('#psw').href='https://wa.me/?text='+encodeURIComponent(msg);
 $('#pss').href='https://www.snapchat.com/scan?attachmentUrl='+encodeURIComponent(link);
+$('#pss').addEventListener('click',()=>{copyText(msg,null);say('Message copié : collez-le dans Snapchat');});
 $('#psi').addEventListener('click',()=>{copyText(msg,null);say('Message copié : collez-le dans Instagram');window.open('https://www.instagram.com/direct/inbox/','_blank','noopener');
 });
 $('#psm').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'OPLI TV',text:msg,url:link}).catch(()=>{});else{copyText(msg,null);say('Message et lien copiés');
 }});
 const ST=['Dossier créé','En cours de revue','Validé','Récompense ajoutée'];
-let D=[{id:'PAR-1042',n:'Karim B.',d:'2 déc. 2026',r:'15 €',m:'PayPal',s:3},{id:'PAR-1057',n:'Sarah M.',d:'12 déc. 2026',r:'2 mois offerts',m:'',s:1}];
-try{const x=JSON.parse(localStorage.getItem('opli_dossiers')||'null');if(Array.isArray(x))D=x;}catch(e){}
-const save=()=>{try{localStorage.setItem('opli_dossiers',JSON.stringify(D))}catch(e){}};
+let D=[];
+try{const x=JSON.parse(localStorage.getItem('opli_dossiers_v2')||'null');if(Array.isArray(x))D=x;}catch(e){}
+const save=()=>{try{localStorage.setItem('opli_dossiers_v2',JSON.stringify(D))}catch(e){}};
 const BADGE=['b0','b1','b2','b3'];
 const render=()=>{$('#pnv').textContent=D.filter(x=>x.s>=2).length;$('#pnr').textContent=D.filter(x=>x.s>=3).length;
  $('#pdl').innerHTML=D.length?D.map((x,k)=>`<details class="pdo"${k===0&&D.length<3?' open':''}><summary><span class="pav">${esc(x.n.charAt(0))}</span><span class="pdn"><b>${esc(x.n)}</b><small>Dossier ${esc(x.id)} · ${esc(x.d)}</small></span><span class="pbd ${BADGE[x.s]}">${ST[x.s]}</span><svg class="pcv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
  <div class="pdb"><ol class="ptl">${ST.map((t,i)=>`<li class="${i<x.s||x.s===ST.length-1?'dn':i===x.s?'cu':''}"><i></i><span>${t}</span></li>`).join('')}</ol>
  <dl><dt>Récompense</dt><dd>${esc(x.r)}${x.m?' · '+esc(x.m):''}</dd><dt>Statut</dt><dd>${x.s>=3?(x.r==='2 mois offerts'?'2 mois ajoutés à votre abonnement':'Récompense envoyée'):x.s===2?(x.r==='2 mois offerts'?'Validé, ajout des 2 mois en cours':'Validé, versement en cours'):x.s===1?'Votre dossier est en cours de revue par notre équipe':'Dossier reçu, il sera revu sous 24 à 48 h'}</dd>${x.r==='2 mois offerts'?`<dt>Compte</dt><dd>${esc(mail)}</dd>`:''}</dl></div></details>`).join('')
- :'<div class="pempty"><b>Aucun dossier pour le moment</b><span>Les filleuls que vous déclarez apparaîtront ici, avec chaque étape.</span></div>';};
+ :'<div class="pempty"><span class="pe-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><b>Aucun dossier pour le moment</b><span>Un proche s\'est abonné grâce à vous ? Déclarez-le pour suivre votre dossier ici.</span><button type="button" class="btn pri" data-decl>Déclarer un filleul</button></div>';};
 render();
-window.opliPar={advance(id){const x=D.find(d=>d.id===id)||D[0];if(x&&x.s<3){x.s++;save();render();const f=$('#pdl details');if(f)f.open=true;}},reset(){try{localStorage.removeItem('opli_dossiers')}
+window.opliPar={advance(id){const x=D.find(d=>d.id===id)||D[0];if(x&&x.s<3){x.s++;save();render();const f=$('#pdl details');if(f)f.open=true;}},reset(){try{localStorage.removeItem('opli_dossiers_v2')}
 catch(e){}}};
 const tabs=$$('.pseg button');const show=k=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===k));$('#pp-suivi').hidden=k!=='suivi';$('#pp-decl').hidden=k!=='decl';
 };
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+$('#pdl').addEventListener('click',e=>{if(e.target.closest('[data-decl]')){show('decl');setTimeout(()=>$('#pfn').focus(),50);}});
 $('#phist').addEventListener('click',()=>{show('suivi');$('#pdos').scrollIntoView({behavior:'smooth',block:'start'});});
 const rw=$$('.prw button'),mode=$('#pmode');rw.forEach(b=>b.addEventListener('click',()=>{rw.forEach(x=>x.setAttribute('aria-checked',x===b));mode.hidden=b.dataset.r!=='15 €';
 $('#pmo').hidden=b.dataset.r==='15 €';}));
@@ -3050,11 +3048,13 @@ $('#pp-decl').addEventListener('submit',e=>{e.preventDefault();const n=$('#pfn')
  const now=new Date();D.unshift({id:'PAR-'+(1060+D.length),n,d:now.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}),r,m:md,s:0});save();render();
  $('#pfn').value='';$('#pft').value='';m.className='pmsg';m.textContent='';show('suivi');const f=$('#pdl details');if(f)f.open=true;say('Dossier créé : '+n);});}
 /* Dépannage guidé */
-const PB=[{id:'cx',t:'Connexion refusée',d:'Identifiants incorrects ou profil inaccessible.'},{id:'noir',t:'Écran noir',d:"L'application s'ouvre, mais rien ne se lance."},
-{id:'lent',t:'Coupures et lenteurs',d:"L'image se fige ou charge sans arrêt."},{id:'msg',t:"Message d'erreur",d:"Un code ou une alerte s'affiche."},{id:'ch',t:'Chaîne introuvable',
-d:"Une chaîne ou un film n'apparaît pas."},{id:'autre',t:'Un autre souci',d:'Décrivez-le au support.'}];
-const DV=[{t:'Smart TV',d:'Samsung, LG, téléviseurs connectés'},{t:'Android TV / Google TV',d:'Sony, Xiaomi, Shield, Chromecast'},{t:'Amazon Fire TV',d:'Fire TV Stick, Fire TV Cube'}
-,{t:'iPhone, iPad et Mac',d:'Apple TV comprise'},{t:'Smartphone Android',d:'Téléphones et tablettes'},{t:'Ordinateur',d:'Windows et navigateur web'}];
+const PB=[{id:'cx',t:'Connexion refusée',d:'Identifiants refusés',ic:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'},
+{id:'noir',t:'Écran noir',d:'Rien ne se lance',ic:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'},
+{id:'lent',t:'Coupures',d:"L'image se fige",ic:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/><path d="M3 3l18 18"/>'},
+{id:'msg',t:"Message d'erreur",d:'Code ou alerte',ic:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17v.01"/>'},
+{id:'ch',t:'Contenu absent',d:'Chaîne ou film',ic:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/>'},
+{id:'autre',t:'Autre souci',d:'Parler au support',ic:'<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/>'}];
+const DV=[{t:'Smart TV',d:'Samsung, LG',im:'dv-smart-tv'},{t:'Android TV',d:'Google TV, box',im:'dv-android-tv'},{t:'Fire TV',d:'Stick, Cube',im:'dv-fire-tv'},{t:'Apple',d:'iPhone, iPad, Apple TV',im:'dv-apple'},{t:'Android',d:'Téléphone, tablette',im:'dv-android'},{t:'Ordinateur',d:'PC, Mac',im:'dv-pc'}];
 const CK={cx:[['Vérifiez vos identifiants','Copiez-les depuis « Mes accès » : une lettre en trop suffit à bloquer.'],["Générez une nouvelle URL","Section Mes accès, « Générer une nouvelle URL », puis collez-la dans l'application."],
 ['Essayez une adresse de secours','« Réparer mon URL » propose des adresses alternatives.']],noir:[["Fermez complètement l'application","Puis relancez-la (pas seulement en arrière-plan)."],
 ['Redémarrez votre appareil','Débranchez 30 secondes si besoin.'],['Testez une autre chaîne','Si une seule chaîne est noire, le souci vient de la source.']],lent:[['Testez votre connexion',
@@ -3068,9 +3068,9 @@ function setSteps(){$$('.stp').forEach(s=>{const n=+s.dataset.s;s.classList.togg
 const pickBar=(lab,val,go)=>`<div class="card pick"><span><small>${lab}</small><b>${esc(val)}</b></span><button data-go="${go}">Modifier</button></div>`;
 function render(){setSteps();let h='';
   $('#wq1').style.display=W.step===1?'':'none';
-  if(W.step===1){h=`<div class="grid2">${PB.map((p,i)=>`<button class="opt" data-pb="${i}"><span><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></span>${CHEV}</button>`).join('')}</div>`;
+  if(W.step===1){h=`<div class="grid2">${PB.map((p,i)=>`<button class="opt opt2" data-pb="${i}"><span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.ic}</svg></span><span><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></span>${CHEV}</button>`).join('')}</div>`;
 }
-  if(W.step===2){h=pickBar('Votre problème',PB[W.pb].t,1)+`<p class="wq">Quel appareil est concerné ?</p><div class="grid2">${DV.map((d,i)=>`<button class="opt" data-dv="${i}"><span><h4>${esc(d.t)}</h4><p>${esc(d.d)}</p></span>${CHEV}</button>`).join('')}</div>`;
+  if(W.step===2){h=pickBar('Votre problème',PB[W.pb].t,1)+`<p class="wq">Quel appareil est concerné ?</p><div class="grid2">${DV.map((d,i)=>`<button class="opt opt2 optd" data-dv="${i}"><img class="odv" src="img/${d.im}.webp" alt="" loading="lazy"><span><h4>${esc(d.t)}</h4><p>${esc(d.d)}</p></span>${CHEV}</button>`).join('')}</div>`;
 }
   if(W.step===3){const p=PB[W.pb],d=DV[W.dv];h=pickBar('Votre problème',p.t,1)+pickBar('Votre appareil',d.t,2)+`<div class="card chk"><h3 style="margin:0 0 4px;font-size:20px;letter-spacing:-.01em">Les vérifications</h3><p style="margin:0 0 4px;color:var(--mut);font-size:14.5px">Faites-les dans l'ordre et testez après chaque étape.</p><ol>${CK[p.id].map(([b,s])=>`<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol><div class="end"><button class="btn pri" data-fix2>Réparer mon URL</button><a class="btn" href="https://wa.me/33749194919" target="_blank" rel="noopener">Toujours bloqué ? WhatsApp</a><button class="btn" data-go="1" style="border-color:transparent;color:var(--mut)">Recommencer</button></div></div>`;
 }
@@ -3147,19 +3147,26 @@ tq.addEventListener('input',()=>{const q=tq.value.trim().toLowerCase();if(!q){tr
 let openIdx=0;
 /* Tutoriels : cartes blanches + logo, filtrées par catégorie */
 {const CAT={'smart-tv':'Smart TV','iphone':'Apple','apple-tv':'Apple','android':'Android','fire-tv':'Boîtier','android-tv':'Boîtier','ordinateur':'PC','url':'URL'};
-const L=[{c:'Présentation',t:'Vidéo de présentation OPLI TV',m:'Débutant',h:'#',v:1}];
-DEV.forEach(d=>d.items.forEach((it,i)=>{const bug=/écran noir|bug/i.test(it.t);const mm=(it.m.match(/(\d+)\s*min/)||[])[1];
- L.push({c:bug?'Bug':CAT[d.id]||'Autre',t:d.id==='smart-tv'||d.id==='android-tv'||d.id==='fire-tv'||d.id==='apple-tv'?it.t+(it.t.includes(d.n)?'':' · '+d.n):it.t,m:'Débutant'+(mm?' · '+mm+' min':''),
-h:'#tuto-'+d.id,i});}));
-const PLAY='<span class="tvp"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
+const L=[{c:'Présentation',t:'Vidéo de présentation OPLI TV',m:'Débutant · 2 min',h:'#',v:1},
+{c:'Android',t:'Smartphone Android & Tablette',m:'Débutant · 4 min',h:'#tuto-android',i:0},
+{c:'Apple',t:'iPhone, iPad & Mac',m:'Débutant · 3 min',h:'#tuto-iphone',i:0},
+{c:'PC',t:'PC Windows',m:'Débutant · 5 min',h:'#tuto-ordinateur',i:0},
+{c:'Smart TV',t:'Samsung Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:0},
+{c:'Smart TV',t:'LG Smart TV',m:'Débutant · 4 min',h:'#tuto-smart-tv',i:1},
+{c:'Boîtier',t:'Amazon Fire TV Stick',m:'Débutant · 5 min',h:'#tuto-fire-tv',i:0},
+{c:'Boîtier',t:'Android TV & Box',m:'Débutant · 4 min',h:'#tuto-android-tv',i:0},
+{c:'Apple',t:'Apple TV',m:'Débutant · 3 min',h:'#tuto-apple-tv',i:0},
+{c:'Bug',t:'Résoudre un écran noir',m:'Débutant · 2 min',h:'#tuto-url',i:1},
+{c:'URL',t:"Changer l'URL de connexion",m:'Débutant · 2 min',h:'#tuto-url',i:0}];
+const PLAY='<span class="tvp"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
 const AR='<svg class="tva" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 const r=$('#tvr');
-r.innerHTML=L.map(x=>`<a class="tvc" href="${x.h}" data-c="${esc(x.c)}"${x.v?' data-video':''}${x.i!=null?` data-open="${x.i}"`:''}><span class="tvt"><span class="tvtag">${esc(x.c)}</span><img src="logo-oplitv.png" alt="" aria-hidden="true">${PLAY}</span><span class="tvf"><span><b>${esc(x.t)}</b><small>${esc(x.m)}</small></span>${AR}</span></a>`).join('');
+r.innerHTML=L.map(x=>`<a class="tvc" href="${x.h}" data-c="${esc(x.c)}"${x.v?' data-video':''}${x.i!=null?` data-open="${x.i}"`:''}><span class="tvt"><span class="tvtag">${esc(x.c)}</span><img class="tvlogo" src="logo-oplitv.png" alt="" aria-hidden="true">${PLAY}</span><span class="tvf"><span><b>${esc(x.t)}</b><small>${esc(x.m)}</small></span>${AR}</span></a>`).join('');
 
 $$('[data-open]',r).forEach(a=>a.addEventListener('click',()=>{openIdx=+a.dataset.open;}));
 const cards=$$('.tvc',r),n=$('#tvn');
-const CH=['Tous','Présentation','Smart TV','Android','Apple','Boîtier','PC','Bug','URL'];
+const CH=['Tous','Présentation','Android','Apple','PC','Smart TV','Boîtier','Bug','URL'];
 const chips=$('#tchips');chips.innerHTML=CH.map((c,k)=>`<button type="button" data-c="${c}" aria-pressed="${k===0}">${c}</button>`).join('');
 const apply=c=>{let k=0;cards.forEach(a=>{const on=c==='Tous'||a.dataset.c===c;a.hidden=!on;if(on)k++;});n.textContent=k+' tutoriel'+(k>1?'s':'');r.scrollTo({left:0,behavior:'smooth'}
 );upd();};
@@ -3183,5 +3190,173 @@ $$('#v-tutoriels [data-video],#v-home [data-video]').forEach(b=>b.addEventListen
 route();
 }
 </script>
+<style>
+/* =====================================================================
+   VERSION 2 — ajustements design (décembre 2026)
+   ===================================================================== */
+
+/* ---------- Bandeau « nouvelle URL » en haut de page ---------- */
+.urlbar{position:relative;overflow:hidden;isolation:isolate;min-height:36px;gap:10px!important;justify-content:space-between!important;padding:4px 4px 4px 14px!important;border-radius:12px!important;font-weight:500!important;background:linear-gradient(100deg,#141a26 0%,#1d2738 42%,#25364b 100%)!important;box-shadow:0 4px 14px rgba(20,26,38,.12),inset 0 0 0 1px rgba(255,255,255,.06)}
+.urlbar .ubg{position:absolute;z-index:-1;right:0;top:0;width:46%;height:100%;object-fit:cover;object-position:35% 62%;opacity:.6;filter:saturate(.9);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 30%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 30%,#000 70%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.urlbar::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(40% 140% at 78% 0%,rgba(77,163,255,.28),rgba(77,163,255,0) 70%),linear-gradient(90deg,rgba(20,26,38,0) 55%,rgba(20,26,38,.35) 100%);pointer-events:none}
+.urlbar:hover .ubg{transform:scale(1.05)}
+.urlbar .dt{position:relative}
+.urlbar .dt::after{content:"";position:absolute;inset:0;border-radius:50%;background:#34c759;animation:lv 2s ease-out infinite}
+.urlbar .ut{flex:1;min-width:0;text-align:left;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.urlbar .ut b{color:#fff;font-weight:600}
+.urlbar .us{color:rgba(255,255,255,.55)}
+.urlbar .ucta{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1d1d1f;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .2s,color .2s}
+.urlbar .ucta svg{color:#0071e3;transition:transform .5s}
+.urlbar:hover .ucta{background:#0071e3;color:#fff}.urlbar:hover .ucta svg{color:#fff;transform:rotate(180deg)}
+@media(max-width:1000px){.urlbar .us{display:none}}
+@media(max-width:760px){.urlbar .uq{display:none}.urlbar{padding:4px 4px 4px 12px!important;min-height:34px}.urlbar .ubg{width:60%}.urlbar .ut{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.urlbar .dt::after{animation:none}}
+
+/* ---------- Accueil : bulle « Mon espace » un peu moins haute ---------- */
+@media(min-width:761px){.hv2{min-height:296px!important}.hv2 .hero-in{padding:40px 48px!important}}
+@media(max-width:760px){.hv2{min-height:470px!important}}
+
+/* ---------- Accueil : vidéo de présentation centrée ---------- */
+#video{display:block!important;grid-template-columns:none!important}
+#video .pres4{min-height:0!important;height:250px;border-radius:28px}
+.p4-v{background:radial-gradient(55% 80% at 50% 12%,rgba(175,192,240,.45),rgba(175,192,240,0) 70%),linear-gradient(165deg,#56638a 0%,#38445f 50%,#222a3b 100%)!important}
+.p4-anim{left:50%!important;top:38%!important;width:min(560px,84%)!important;transform:translate(-50%,-50%)!important}
+.p4-ov{background:linear-gradient(0deg,rgba(14,18,30,.72) 0%,rgba(14,18,30,0) 50%)!important}
+.p4-tx{left:50%!important;right:auto!important;bottom:22px!important;transform:translateX(-50%);flex-direction:row!important;align-items:center!important;gap:10px!important;white-space:nowrap}
+.p4-tx b{font-size:22px!important;letter-spacing:-.02em!important}
+.p4-logo{height:14px!important}
+@media(max-width:700px){#video .pres4{height:auto}.p4-anim{top:36%!important}.p4-tx{bottom:16px!important}.p4-tx b{font-size:19px!important}}
+
+/* ---------- Accueil : canal Telegram (plus fin, plus arrondi) ---------- */
+#video .tg{display:block!important;margin:14px 0 0!important}
+#video .tg .tgb{position:relative;overflow:hidden;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;padding:10px 10px 10px 12px!important;border-radius:999px!important;min-height:0!important;color:#fff!important;background:linear-gradient(105deg,#13203a 0%,#183a68 46%,#1f6fbf 80%,#2aabee 100%)!important;box-shadow:0 10px 26px rgba(24,58,104,.22)!important;border:1px solid rgba(255,255,255,.08)}
+#video .tg .tgb::before{content:"";position:absolute;right:-30px;top:-70px;width:280px;height:200px;background:radial-gradient(closest-side,rgba(130,205,255,.45),rgba(130,205,255,0));pointer-events:none}
+#video .tg .tgb>*{position:relative}
+#video .tg .tgi{width:48px!important;height:48px!important;border-radius:50%!important;background:linear-gradient(145deg,#41c3f6,#1b8cd4)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.22)}
+#video .tg .tgi svg{width:22px;height:22px}
+#video .tg h3{font-size:17px!important;color:#fff!important;letter-spacing:-.01em;margin:0!important}
+#video .tg p{color:rgba(255,255,255,.72)!important;font-size:13.5px!important;margin:2px 0 0!important}
+#video .tg .btn{margin-left:auto!important;background:#fff!important;color:#0b5fa5!important;padding:10px 18px!important;font-size:14.5px!important;border-radius:999px!important}
+@media(max-width:700px){#video .tg .tgb{border-radius:26px!important;padding:10px!important;gap:12px!important}#video .tg p{display:none}#video .tg h3{font-size:15px!important}#video .tg .btn{padding:9px 14px!important;font-size:13.5px!important}#video .tg .tgi{width:42px!important;height:42px!important}}
+
+/* ---------- Fenêtre « Nouvelle URL » ---------- */
+.md4{max-width:460px!important;border-radius:30px!important;padding:28px 24px 24px!important}
+.m4-ic{width:58px;height:58px;margin:0 auto;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,#3a8dff,#0060df);box-shadow:0 10px 24px rgba(0,96,223,.3)}
+.m4-h h3{font-size:24px!important;margin:14px 0 4px!important}
+.md4 .m4c{background:none!important;box-shadow:none!important;margin-top:2px}
+.md4 .m4c .r3{justify-content:center;min-height:0;padding:0!important;gap:8px!important}
+.md4 .m4c .al{color:#86868b!important;font-size:13.5px!important}
+.md4 .m4c .v3{flex:none;text-align:left!important;color:#1d1d1f;font-size:13.5px!important}
+.md4 .mseg{background:#f2f2f5!important;border-radius:14px!important;padding:4px!important}
+.md4 .mseg button{border-radius:11px!important}
+.md4 .mseg button[aria-checked="true"]{background:#1d1d1f!important;color:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
+.md4 .m4n{text-align:center}
+.md4 .mgo{background:linear-gradient(180deg,#1a8cff,#0071e3)!important;border-radius:16px!important;padding:15px!important;box-shadow:0 8px 20px rgba(0,113,227,.28)}
+.alts4 .g3{background:none!important;box-shadow:none!important;display:grid;gap:8px;overflow:visible!important}
+.alts4 .r3::before{display:none!important}
+.alts4 .a4{border-radius:16px;background:#f5f5f7;padding:12px 16px!important}
+.alts4 .a4 .v3{text-align:left!important}
+.alts4 .a4:first-child{background:linear-gradient(135deg,#1b2230 0%,#25364b 60%,#2b4a73 100%)!important;color:#fff;padding:16px 16px 16px 18px!important;flex-wrap:wrap;row-gap:4px!important;box-shadow:0 10px 24px rgba(27,34,48,.25)}
+.alts4 .a4:first-child .al{color:#7cc0ff!important;width:100%;font-size:11.5px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.1em}
+.alts4 .a4:first-child .v3{color:#fff!important;font-size:17px!important}
+.alts4 .a4:first-child .tcopy{background:#fff;color:#1d1d1f;border-radius:999px;padding:7px 16px}
+.alts4 .a4:first-child .tcopy:hover{text-decoration:none;background:#e8f1ff}
+@media(max-width:760px){.alts4 .a4:first-child{display:flex!important}}
+
+/* ---------- Mes accès : identifiants (œil + copier) ---------- */
+.idr .idt{display:none!important}
+.idr.shown .idt{display:block!important;color:#1d1d1f!important;letter-spacing:.02em}
+.idr.shown .mask{display:none!important}
+.ieye{flex:none;width:36px;height:36px;border:none;border-radius:50%;background:#f2f2f5;color:#1d1d1f;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.ieye:hover{background:#e8e8ed}
+.ieye .ec{display:none}
+.ieye[aria-pressed="true"]{background:#e8f1ff;color:#0066cc}
+.ieye[aria-pressed="true"] .eo{display:none}
+.ieye[aria-pressed="true"] .ec{display:block}
+@media(max-width:760px){.idr{flex-wrap:wrap}.idr .al{width:100%!important}.idr .v3{flex:1}}
+
+/* ---------- Mes accès : changer l'URL → tutoriel ---------- */
+.chg2 .chg-p{margin:0 0 16px;color:#6e6e73;font-size:15px;line-height:1.5}
+.ctut{display:block;border-radius:20px;overflow:hidden;text-decoration:none;color:#1d1d1f;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px rgba(37,54,75,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.ctut:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(37,54,75,.14)}
+.ctut-th{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/7.6;background:radial-gradient(70% 80% at 30% 20%,#eef1f6,rgba(238,241,246,0) 70%),linear-gradient(180deg,#cdd4de 0%,#e2e6ed 55%,#eef1f5 100%)}
+.ctut-tx{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.ctut-tx>span{flex:1;min-width:0}.ctut-tx b{display:block;font-size:16px;letter-spacing:-.01em}.ctut-tx small{font-size:13.5px;color:#7a8394}
+.ctut-tx>svg{color:#7a8394;transition:transform .3s,color .3s}.ctut:hover .ctut-tx>svg{color:#0071e3;transform:translateX(3px)}
+.ctut-gen{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:none;border-radius:14px;background:#f2f2f5;color:#1d1d1f;font-family:inherit;font-size:15px;font-weight:600;transition:background .2s}
+.ctut-gen:hover{background:#e8e8ed}
+
+/* ---------- Pied de page ---------- */
+.ft2{margin:80px 0 28px;padding:36px 40px 22px;border-radius:28px;background:linear-gradient(160deg,#ffffff 0%,#f2f6fc 100%);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px rgba(37,54,75,.06);font-size:14px;color:#6e6e73}
+.ft2-top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
+.ft2-brand img{height:26px;width:auto}
+.ft2-brand p{margin:12px 0 16px;max-width:300px;line-height:1.5}
+.ft2-tel{font-size:15px;font-weight:600;color:#1d1d1f;letter-spacing:.01em;font-variant-numeric:tabular-nums;transition:color .2s}.ft2-tel:hover{color:#0066cc}
+.ft2-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ft2-col b{color:#1d1d1f;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+.ft2-col a{color:#424245;transition:color .2s}.ft2-col a:hover{color:#0066cc}
+.ft2-mail{color:#1d1d1f;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft2-bot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #e5e5ea;font-size:12.5px;color:#86868b}
+@media(max-width:760px){.ft2{margin-top:56px;padding:26px 22px 18px;border-radius:24px}.ft2-top{grid-template-columns:1fr 1fr;gap:22px}.ft2-brand{grid-column:1/-1}.ft2-col:last-child{grid-column:1/-1}.ft2-bot{flex-direction:column;gap:4px}}
+
+/* ---------- Bug : bulles plus simples et premium ---------- */
+#v-depannage .grid2{gap:14px!important}
+#v-depannage .opt.opt2{min-height:0!important;padding:16px!important;gap:14px!important;border-radius:22px!important;background:linear-gradient(155deg,#ffffff 0%,#edf3ff 100%)!important;box-shadow:inset 0 0 0 1px rgba(0,113,227,.08),0 6px 18px rgba(37,54,75,.06)!important}
+#v-depannage .opt.opt2:hover{box-shadow:inset 0 0 0 1px rgba(0,113,227,.2),0 14px 30px rgba(37,54,75,.12)!important}
+.opt2 .oi{flex:none;width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,#3a8dff,#0060df);box-shadow:0 6px 14px rgba(0,96,223,.25)}
+#v-depannage .opt2 h4{font-size:17px!important;margin:0 0 2px!important}
+#v-depannage .opt2 p{font-size:13.5px!important;color:#6e6e73!important}
+#v-depannage .opt2 .chev{width:34px!important;height:34px!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.optd .odv{flex:none;width:78px;height:56px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(20,30,60,.2))}
+#v-depannage .wq1{margin:4px 0 14px}
+#v-depannage .pick{background:linear-gradient(155deg,#fff,#f1f6ff)}
+@media(max-width:620px){#v-depannage .opt.opt2{padding:13px!important}.opt2 .oi{width:44px;height:44px;border-radius:14px}.optd .odv{width:64px;height:46px}}
+
+/* ---------- Tutoriels : section comme l'espace client actuel ---------- */
+#v-tutoriels .tvh{margin:34px 0 16px}
+#v-tutoriels .tvh h2{font-size:clamp(28px,2.8vw,38px)}
+.tsrch{display:flex!important;align-items:center;gap:14px!important;min-height:60px!important;margin:0 0 16px!important;padding:0 22px!important;border-radius:20px!important;background:#fff!important;border:1px solid rgba(15,23,42,.06)!important;box-shadow:0 1px 2px rgba(15,23,42,.03),0 8px 22px rgba(37,54,75,.05)!important;transition:box-shadow .2s,border-color .2s}
+.tsrch svg{flex:none}
+.tsrch input{font-size:16.5px}
+.tsrch input::placeholder{color:#94a3b8}
+.tsrch:focus-within{border-color:rgba(0,113,227,.35)!important;box-shadow:0 0 0 4px rgba(0,113,227,.1),0 8px 22px rgba(37,54,75,.05)!important}
+.tchips{display:flex!important;flex-wrap:wrap;gap:10px!important;margin:0 0 20px!important}
+.tchips button{flex:none;background:#fff!important;color:#334155!important;border:1px solid rgba(15,23,42,.07)!important;border-radius:999px!important;padding:10px 20px!important;font-size:15px!important;font-weight:500!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(37,54,75,.05)!important;transition:background .2s,color .2s}
+.tchips button:hover{background:#f1f5f9!important}
+.tchips button[aria-pressed="true"]{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}
+@media(max-width:760px){.tchips{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -16px 18px!important;padding:2px 16px 6px;scrollbar-width:none}.tchips::-webkit-scrollbar{display:none}.tchips button{padding:9px 17px!important;font-size:14.5px!important}}
+.tvr{gap:18px!important}
+.tvc{flex:0 0 calc((100% - 36px)/3.3)!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 30px rgba(37,54,75,.08)!important}
+.tvt,.ctut-th{position:relative}
+.tvt{aspect-ratio:16/8.6!important;background:radial-gradient(70% 80% at 30% 20%,#eef1f6,rgba(238,241,246,0) 70%),linear-gradient(180deg,#cdd4de 0%,#e2e6ed 55%,#eef1f5 100%)!important}
+.tvt img.tvlogo,.ctut-th img.tvlogo{height:14%!important;width:auto;transform:none!important;opacity:.92;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tvc:hover .tvt img.tvlogo{transform:scale(1.05)!important}
+.tvtag{left:16px!important;top:16px!important;padding:6px 12px!important;border-radius:9px!important;font-size:11.5px!important;letter-spacing:.14em!important;background:#525b6b!important;color:#fff!important}
+.ctut-th .tvtag{position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#525b6b;color:#fff}
+.tvp{display:flex!important;position:absolute;right:16px!important;bottom:16px!important;width:42px!important;height:42px!important;border-radius:50%;align-items:center;justify-content:center;padding-left:2px;background:#2d3442!important;box-shadow:0 6px 16px rgba(20,25,35,.25)!important;transition:transform .3s,background .3s}
+.tvc:hover .tvp,.ctut:hover .tvp{transform:scale(1.08);background:#0071e3!important}
+.tvf{padding:20px 24px 22px!important}.tvf b{font-size:16.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvf small{font-size:14px!important}
+@media(max-width:1100px){.tvc{flex-basis:calc((100% - 18px)/2.2)!important}}
+@media(max-width:760px){.tvc{flex-basis:82%!important}.tvf{padding:16px 18px 18px!important}.tvf b{font-size:16px!important}}
+
+/* ---------- Parrainage : suivi du dossier vide ---------- */
+.pempty{align-items:center;text-align:center;padding:34px 24px!important;gap:6px!important;background:linear-gradient(160deg,#fff,#f1f6ff)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(37,54,75,.06)}
+.pe-ic{width:56px;height:56px;border-radius:18px;background:#e8f1ff;color:#0071e3;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.pempty b{font-size:17px}.pempty>span:not(.pe-ic){max-width:420px}
+.pempty .btn{margin-top:12px}
+.pcb{white-space:nowrap}
+
+/* ---------- Fond : blanc léger + dégradé bleu très léger ---------- */
+html{min-height:100%;background:linear-gradient(180deg,#ffffff 0px,#f2f7fb 420px,#e3edf7 50%,#eef4fa calc(100% - 420px),#fcfdfe 100%)}
+body{background:transparent!important}
+html.lg-on .lg{background:linear-gradient(180deg,#ffffff 0%,#f2f7fb 20%,#e1ecf6 50%,#eef4fa 78%,#fcfdfe 100%)!important}
+.hd{background:rgba(255,255,255,.55)!important}
+.hd.sc{background:rgba(255,255,255,.78)!important}
+.ft2{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(max-width:760px){#v-tutoriels #tvn{display:none}#v-tutoriels .tvh h2{font-size:26px!important}.tvf b{white-space:normal!important}}
+
+.urlbar .ucta svg{width:12px;height:12px}.urlbar .dt{width:7px!important;height:7px!important}
+
+</style>
 </body>
 </html>
