@@ -66,7 +66,7 @@ img.mk{filter:none!important}
 <link rel="preload" as="image" href="img/films/f1.webp" type="image/webp">
 <script>
 /* Connexion : tant qu'aucune session n'est ouverte, l'écran de connexion s'affiche (démo : sessionStorage). */
-(function(){var e=null;try{e=sessionStorage.getItem('opli_email');}catch(x){}
+(function(){var e=null;try{e=sessionStorage.getItem('opli_email');if(localStorage.getItem('opli_theme')==='dark')document.documentElement.classList.add('dark');}catch(x){}
 if(!e||location.hash==='#connexion')document.documentElement.classList.add('lg-on');window.OPLI_EMAIL=e;})();
 </script>
 </head>
@@ -308,11 +308,11 @@ href="#tutoriels" data-t="tutoriels"><svg width="17" height="17" viewBox="0 0 24
 aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Tutoriels</span></a><a href="#avenir" data-t="avenir"><svg
 width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path
 d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>À venir</span></a><a href="#depannage" data-t="depannage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 0 1 7 0v5.5a3.5 3.5 0 0 1-7 0z"/><path d="M12 10v8M4 13h4.5M15.5 13H20M5 8.5l3.5 1.5M19 8.5 15.5 10M5.5 19l3-1.8M18.5 19l-3-1.8M9.5 5.6 8 4M14.5 5.6 16 4"/></svg><span>Bug</span></a><a
+stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 0 1 7 0v5.5a3.5 3.5 0 0 1-7 0z"/><path d="M12 10v8M4 13h4.5M15.5 13H20M5 8.5l3.5 1.5M19 8.5 15.5 10M5.5 19l3-1.8M18.5 19l-3-1.8M9.5 5.6 8 4M14.5 5.6 16 4"/></svg><span>Bug</span></a><a href="#abonnement" data-t="abonnement"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Abonnement</span></a><a
 href="#parrainage" data-t="parrainage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
 aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7H8.5a2.25 2.25 0 1 1 0-4.5C11 2.5 12 7 12 7zm0 0h3.5a2.25 2.25 0 1 0 0-4.5C13 2.5 12 7 12 7z"/></svg><span>Parrainage</span></a></nav>
 <div class="hd-r">
-<span class="lang"><span class="flag" aria-hidden="true"></span>FR</span>
+<button type="button" class="thm" id="thm" aria-label="Activer le mode sombre" aria-pressed="false"><svg class="tm-m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="tm-s" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
 <span class="me"><span class="av">A</span><span class="mail">alex@exemple.fr</span></span>
 <script>/* E-mail du client connecté (production : injecté par le serveur) */if(window.OPLI_EMAIL){document.querySelector('.me .mail').textContent=window.OPLI_EMAIL;document.querySelector('.me .av').textContent=window.OPLI_EMAIL.charAt(0).toUpperCase();
 }</script>
@@ -325,7 +325,7 @@ href="#tutoriels" data-t="tutoriels"><svg width="21" height="21" viewBox="0 0 24
 aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg><span>Tutos</span></a><a href="#avenir" data-t="avenir"><svg width="21"
 height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path
 d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>À venir</span></a><a href="#depannage" data-t="depannage"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 0 1 7 0v5.5a3.5 3.5 0 0 1-7 0z"/><path d="M12 10v8M4 13h4.5M15.5 13H20M5 8.5l3.5 1.5M19 8.5 15.5 10M5.5 19l3-1.8M18.5 19l-3-1.8M9.5 5.6 8 4M14.5 5.6 16 4"/></svg><span>Bug</span></a><a
+stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 0 1 7 0v5.5a3.5 3.5 0 0 1-7 0z"/><path d="M12 10v8M4 13h4.5M15.5 13H20M5 8.5l3.5 1.5M19 8.5 15.5 10M5.5 19l3-1.8M18.5 19l-3-1.8M9.5 5.6 8 4M14.5 5.6 16 4"/></svg><span>Bug</span></a><a href="#abonnement" data-t="abonnement"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Abonnement</span></a><a
 href="#parrainage" data-t="parrainage"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
 aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7H8.5a2.25 2.25 0 1 1 0-4.5C11 2.5 12 7 12 7zm0 0h3.5a2.25 2.25 0 1 0 0-4.5C13 2.5 12 7 12 7z"/></svg><span>Parrainage</span></a></nav>
 
@@ -1248,11 +1248,8 @@ stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/
 <div class="pgrid">
 <div class="pcd">
 <div class="pcd-h"><span class="pic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
-aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>Mon lien
-de parrainage</h3><p>Partagez votre lien et choisissez votre récompense.</p></div></div>
-<div class="plink"><span id="plk">https://oplitv.fr/parrainage/…</span><button type="button" class="btn pri" id="pcopy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copier l'invitation</span></button></div>
-<div class="pcode"><span class="pcb">-10 %</span><div><b>Votre filleul profite de -10 %</b><span>avec le code <code>OPLI10</code>, déjà inclus dans votre message.</span></div></div>
+aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>Partager mon code</h3><p>Le message est déjà écrit : vous n'avez plus qu'à l'envoyer.</p></div></div>
+<div class="plink"><span id="plk">https://oplitv.fr/parrainage/…</span><button type="button" class="btn pri" id="pcopy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Partager</span></button></div>
 <div class="pshr"><span>Partager sur</span>
 <a class="psb" id="psw" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25d366"/><path
 fill="#fff" d="M17.3 14.5c-.3.8-1.5 1.4-2.1 1.5-.5.1-1.2.1-1.9-.1-.5-.2-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l1 2.3c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.4 0 .1 0 .7-.3 1.4z"/></svg>WhatsApp</a>
@@ -2683,11 +2680,10 @@ addEventListener('hashchange',route);
 document.fonts&&document.fonts.ready.then(place);
 
 /* Cartes photo */
-const ACTS=[['#assistance','hero','Activation adresse MAC','Téléviseur dans un salon'],['#acces','identifiants','Mes accès','Clés posées sur une table sombre'],['#depannage','bug','Bug','Carte électronique en réparation'],['#assistance','assistance',
+const ACTS=[['#acces','identifiants','Mes accès','Clés posées sur une table sombre'],['#depannage','bug','Bug','Carte électronique en réparation'],['#assistance','assistance',
 'Assistance','Casque audio'],['#tutoriels','tutoriels','Tutoriels','Clap de cinéma'],['#avenir','cinema-salle','À venir','Salle de cinéma'],['#parrainage','parrainage','Parrainage',
 'Poignée de main']];
 $('#acts').innerHTML=ACTS.map(([h,img,t,alt])=>`<a href="${h}" class="card act"><span class="ph"><img data-k="${img}" src="img/${img}.webp" alt="${esc(alt)}" loading="lazy" decoding="async"></span><span class="tx"><span><h3>${esc(t)}</h3><span class="go">Accéder<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></span></span></a>`).join('');
-{const m=$('#acts .act');m.dataset.cwmac='';m.setAttribute('href','#');m.classList.add('act-mac');$('.go',m).firstChild.textContent='Demander l\'activation';}
 
 
 /* Points animés qui cachent l'URL */
@@ -3007,11 +3003,10 @@ $$('#v-avenir a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventD
 {const mail=($('.me .mail')||{}).textContent?.trim()||'client@oplitv.fr';
 let h=2166136261;for(const c of mail){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<8;i++){h=(Math.imul(h,
 1664525)+1013904223)>>>0;code+=A[(h>>>27)];}
-const link='https://oplitv.fr/parrainage/'+code,msg=`Je t'invite sur OPLI TV ! Si tu viens de ma part, tu as -10 % avec le code OPLI10 👉 ${link}`;
+const link='https://oplitv.fr',msg=`Salut ! Rejoins OPLI TV : avec mon code OPLI10, tu as -10 % sur ton abonnement 👉 ${link}`;
 $$('.pacc').forEach(e=>e.textContent=mail);
-$('#plk').textContent=link;
-$('#pcopy').addEventListener('click',e=>{copyText(msg,null);const sp=$('span',e.currentTarget);sp.textContent='Invitation copiée';setTimeout(()=>sp.textContent="Copier l'invitation",
-1800);});
+$('#plk').innerHTML='<b>OPLI10</b><small>-10 % pour votre filleul</small>';
+$('#pcopy').addEventListener('click',async e=>{const sp=$('span',e.currentTarget);if(navigator.share){try{await navigator.share({title:'OPLI TV',text:msg});return;}catch(x){if(x&&x.name==='AbortError')return;}}copyText(msg,null);sp.textContent='Message copié';setTimeout(()=>sp.textContent='Partager',1800);});
 $('#psw').href='https://wa.me/?text='+encodeURIComponent(msg);
 $('#pss').href='https://www.snapchat.com/scan?attachmentUrl='+encodeURIComponent(link);
 $('#pss').addEventListener('click',()=>{copyText(msg,null);say('Message copié : collez-le dans Snapchat');});
@@ -3275,7 +3270,7 @@ window.tutoCat=c=>{const b=$$('button',chips).find(x=>x.dataset.c===c);if(b)b.cl
 function renderTuto(id){const d=DEV.find(x=>x.id===id)||DEV[0];
  $('#dhead').innerHTML=`<div><span class="beye">Tutoriels</span><h1>${esc(d.n)}</h1><p>${esc(d.s)} · ${d.items.length} tutoriel${d.items.length>1?'s':''}</p></div>${DIMG[d.k]?`<img class="dhim" src="img/${DIMG[d.k]}.webp" alt="">`:dIco(d.k,84)}`;
  $('#tlist').innerHTML=d.items.map((it,i)=>`<details class="card tut"${i===openIdx?' open':''}><summary><span class="num">${i+1}</span><span><b>${esc(it.t)}</b><span class="m">${esc(it.m)}</span></span><svg class="cv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
- <div class="tbody"><div><button class="vid" data-video aria-label="Lire la vidéo : ${esc(it.t)}"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#1d1d1f" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><small>Vidéo du tutoriel</small></button>${it.tip?`<p class="tip2">${esc(it.tip)}</p>`:''}</div>
+ <div class="tbody"><div><button class="vid vid2" data-video aria-label="Lire la vidéo : ${esc(it.t)}"><img class="tvlogo" src="logo-oplitv.png" alt=""><span class="tvp"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><small>Vidéo · ${esc(it.m)}</small></button>${it.tip?`<p class="tip2">${esc(it.tip)}</p>`:''}</div>
  <div><ol class="stp2">${it.st.map(([b,t])=>`<li><div><b>${esc(b)}</b>${t?`<span>${esc(t)}</span>`:''}</div></li>`).join('')}</ol>
  <div class="tact"><a class="btn pri" href="#acces">Générer une nouvelle URL</a><a class="btn" href="https://wa.me/33749194919" target="_blank" rel="noopener">Besoin d'aide ? WhatsApp</a></div></div></div></details>`).join('');
 
@@ -3351,6 +3346,30 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')
 const hb=$('.help.hb2');if(hb)hb.addEventListener('click',e=>{e.preventDefault();w.classList.contains('open')?close():open();});
 $$('[data-cwmac]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open('mac');}));
 }
+
+/* Mode sombre (mémorisé sur l'appareil) */
+{const b=$('#thm'),root=document.documentElement;
+const sync=()=>{const d=root.classList.contains('dark');b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Revenir au mode clair':'Activer le mode sombre');};
+sync();b.addEventListener('click',()=>{root.classList.toggle('dark');try{localStorage.setItem('opli_theme',root.classList.contains('dark')?'dark':'light')}catch(e){}sync();});}
+/* Mon compte : menu du profil, photo de profil (démo : enregistrée sur l'appareil) */
+{const me=$('.me'),hr=$('.hd-r'),mail=($('.me .mail')||{}).textContent?.trim()||'';
+me.setAttribute('role','button');me.tabIndex=0;me.setAttribute('aria-haspopup','true');me.setAttribute('aria-expanded','false');
+const pop=document.createElement('div');pop.className='pf-pop';pop.hidden=true;
+pop.innerHTML=`<div class="pf-h"><span class="pf-av av"></span><span class="pf-id"><b>Mon compte</b><small>${esc(mail)}</small></span></div>
+<label class="pf-ph"><input type="file" accept="image/*" id="pfin" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Changer la photo de profil</label>
+<nav class="pf-l"><a href="#abonnement">Mon abonnement</a><a href="#acces">Mes accès</a><a href="#parrainage">Parrainage</a></nav>
+<a href="#" class="pf-out" data-logout>Se déconnecter</a>`;
+hr.appendChild(pop);
+const avs=()=>$$('.me .av, .pf-av');
+const paint=src=>avs().forEach(a=>{if(src){a.style.backgroundImage=`url(${src})`;a.classList.add('img');a.textContent='';}else{a.style.backgroundImage='';a.classList.remove('img');a.textContent=(mail||'A').charAt(0).toUpperCase();}});
+let ph=null;try{ph=localStorage.getItem('opli_avatar');}catch(e){}paint(ph);
+const toggle=o=>{pop.hidden=!o;me.setAttribute('aria-expanded',o);};
+me.addEventListener('click',e=>{e.stopPropagation();toggle(pop.hidden);});
+me.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(pop.hidden);}});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))toggle(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
+$$('.pf-l a',pop).forEach(a=>a.addEventListener('click',()=>toggle(false)));
+$('#pfin').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=160;c.width=c.height=s;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);const u=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('opli_avatar',u)}catch(err){}paint(u);say('Photo de profil mise à jour');};im.src=r.result;};r.readAsDataURL(f);});}
 
 route();
 }
@@ -3709,14 +3728,6 @@ html.lg-on .lg{background:linear-gradient(180deg,#ffffff 0%,#f2f7fb 20%,#e1ecf6 
 #exc .exq{color:rgba(255,255,255,.7)!important;font-size:14px;margin-top:18px}
 #exc .exq:hover{color:#fff!important}
 
-/* ---------- Accueil : raccourcis avec Activation adresse MAC ---------- */
-#acts{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#acts .act{aspect-ratio:auto!important;min-height:118px}
-#acts .act-mac{grid-column:span 2}
-#acts .act .ph img[data-k=hero]{object-position:78% 45%!important}
-@media(max-width:1100px){#acts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:620px){#acts{grid-template-columns:1fr!important}#acts .act-mac{grid-column:auto}#acts .act{min-height:100px}}
-
 /* ---------- Accueil : fil des mises à jour plus discret ---------- */
 #maj{padding-top:48px}
 #maj .h2{font-size:clamp(22px,2.2vw,28px)!important}
@@ -3847,6 +3858,84 @@ html{background:linear-gradient(180deg,#f3f7fb 0px,#e8f0f8 380px,#dae7f4 50%,#e6
 @media(prefers-reduced-motion:reduce){.cw{transition:none}}
 .cw-b h3{font-size:20px!important}
 #v-tutoriels .devs,#odevs{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important}.dev3{padding:18px 18px 18px 16px}.dv3i{width:96px;height:68px}
+
+/* ---------- En-tête opaque + bandeau URL pleine largeur ---------- */
+.urlbar{max-width:none!important;width:100%!important;margin:0!important;border-radius:0!important;padding:6px max(16px,calc((100% - 1184px)/2)) 6px max(16px,calc((100% - 1184px)/2))!important;box-shadow:none!important}
+.urlbar .ubg{width:40%}
+.hd,.hd.sc{background:#eef4fa!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 1px 0 rgba(15,23,42,.06)!important}
+.hd .tabs{background:#fff!important}
+.thm{width:38px;height:38px;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#1d1d1f;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);transition:background .2s}
+.thm:hover{background:#f2f4f8}.thm .tm-s{display:none}
+html.dark .thm .tm-m{display:none}html.dark .thm .tm-s{display:block}
+.hd-r{position:relative}
+.me{cursor:pointer;border-radius:999px;padding:3px 12px 3px 3px;transition:background .2s}.me:hover{background:rgba(255,255,255,.7)}
+.av.img,.pf-av.img{background-size:cover;background-position:center;color:transparent}
+.pf-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:280px;padding:14px;border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(20,30,50,.2),0 0 0 1px rgba(15,23,42,.06);animation:min .2s ease}
+.pf-pop[hidden]{display:none}
+.pf-h{display:flex;align-items:center;gap:12px;padding:4px 4px 12px;border-bottom:1px solid #eef0f4}
+.pf-av{flex:none;width:48px;height:48px;border-radius:50%;background:#1d1d1f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.pf-id{min-width:0}.pf-id b{display:block;font-size:15.5px}.pf-id small{display:block;font-size:13px;color:#6e6e73;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-ph{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:11px 12px;border-radius:14px;background:#f2f5fa;font-size:14.5px;font-weight:600;cursor:pointer;color:#0066cc}.pf-ph:hover{background:#e8f1ff}
+.pf-l{display:grid;padding:4px 0;border-bottom:1px solid #eef0f4}
+.pf-l a{padding:10px 12px;border-radius:12px;font-size:14.5px;color:#1d1d1f}.pf-l a:hover{background:#f5f7fa}
+.pf-out{display:block;margin-top:6px;padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:#d70015}.pf-out:hover{background:#fff1f0}
+@media(max-width:760px){.pf-pop{position:fixed;left:12px;right:12px;top:auto;width:auto}}
+
+/* ---------- Parrainage : partager le code ---------- */
+#plk{display:flex;flex-direction:column;gap:2px;white-space:normal!important}
+#plk b{font:700 22px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#1d1d1f}
+#plk small{font-size:13.5px;color:#6e6e73}
+#pcopy{gap:9px;padding:14px 22px!important;font-size:15.5px}
+
+/* ---------- Tutoriels : vignette vidéo claire, sans gros rond blanc ---------- */
+.vid.vid2{background:radial-gradient(70% 80% at 30% 20%,#eef1f6,rgba(238,241,246,0) 70%),linear-gradient(180deg,#cdd4de 0%,#e2e6ed 55%,#eef1f5 100%)!important;color:#1d1d1f;box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)}
+.vid.vid2::before{display:none}
+.vid.vid2 .tvlogo{height:16%;width:auto;opacity:.92}
+.vid.vid2 .tvp{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:#2d3442;display:flex;align-items:center;justify-content:center;padding-left:2px;box-shadow:0 6px 16px rgba(20,25,35,.25);transition:transform .3s,background .3s}
+.vid.vid2:hover .tvp{transform:scale(1.08);background:#0071e3}
+.vid.vid2 small{left:16px;bottom:16px;color:#525b6b;font-weight:600}
+
+/* ---------- Conseiller OPLI : en-tête bleu nuit, fond légèrement bleuté ---------- */
+.cw-h{background:radial-gradient(60% 120% at 100% 0%,rgba(77,163,255,.3),rgba(77,163,255,0) 60%),linear-gradient(135deg,#25364b 0%,#1b2230 100%)!important;color:#fff;padding:18px 16px 16px!important}
+.cw-ht small{color:rgba(255,255,255,.7)!important}
+.cw-av{box-shadow:0 6px 16px rgba(0,0,0,.25)!important}.cw-av i{box-shadow:0 0 0 2.5px #1f2a3b!important}
+.cw-x{background:rgba(255,255,255,.12)!important;color:#fff!important}.cw-x:hover{background:rgba(255,255,255,.2)!important}
+.cw-tabs{background:#fff}
+.cw-b{background:linear-gradient(180deg,#f7faff 0%,#eef4fb 100%)}
+.cw-row{box-shadow:0 1px 2px rgba(15,23,42,.04),inset 0 0 0 1px #e6eaf0!important}
+.cw-ri{background:linear-gradient(145deg,#3a8dff,#0060df)!important;color:#fff!important;box-shadow:0 4px 10px rgba(0,96,223,.22)}
+.cw-in{margin-top:10px!important}
+
+/* ---------- Mode sombre ---------- */
+html.dark{color-scheme:dark;background:linear-gradient(180deg,#0b0f17 0px,#0f1522 380px,#121b2b 50%,#0f1522 calc(100% - 380px),#0b0f17 100%)!important}
+html.dark body{color:#f5f5f7;--ink:#f5f5f7;--mut:#a1a1aa;--line:#273042;--card:#161d2a;--soft:#17243a}
+html.dark .hd,html.dark .hd.sc{background:#0d121b!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+html.dark .hd img[src*="logo-oplitv"],html.dark .ft2-brand img{filter:invert(1)}
+html.dark .hd .tabs{background:#161d2a!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+html.dark .tabs a{color:#c7c7cc!important}html.dark .tabs a.on{color:#4da3ff!important}html.dark .tabs .pill2{background:rgba(77,163,255,.16)!important}
+html.dark .tbar{background:rgba(22,29,42,.92)!important}html.dark .tbar a{color:#a1a1aa!important}html.dark .tbar a.on{color:#4da3ff!important}html.dark .tbar .pill2{background:rgba(77,163,255,.16)!important}
+html.dark .me{color:#e5e5ea}html.dark .me:hover{background:rgba(255,255,255,.06)}html.dark .me .av{background:#f5f5f7;color:#1d1d1f}
+html.dark .thm{background:#161d2a;color:#f5f5f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html.dark :is(.card,.g3,.chg,.bck,.bapp,.bpk,.opt.optd,.dev3,.tvc,.ab-r,.pcd,.dem,.pempty,.pdec,.pdo,.bside,.tsrch,.chat,.s3 li,.s3-pl,.s3-v,.aseg,.pseg,details.maj,.md,.pf-pop,.cw,.ctut,.ctut-gen,.bdone,.pick,.prw,.plink,.pstat,.phist,.tvb,.tlv .tt){background:#161d2a!important;color:#f5f5f7!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.25)!important}
+html.dark .ab-r img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 70%)}
+html.dark .ab-a{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html.dark :is(.tvf b,.ab-t b,.dv3t b,.bapp-h b,.bck h4,.bpk b,.dem-t b,.cw-rt b,.pf-id b,.g3-h h3,.exh h3,.chg h3,.r3 .al,.v3,.idu,.pr-h h1,.h2,.wq1 h2,.bvh h3,.tvh h2,.ab-sh,.vh h1,.dems-h h2,.pcd-h h3,.cw-b h3,.cw-ht b,.dmd h3,.m4-h h3,.md h3){color:#f5f5f7!important}
+html.dark :is(.sub,.tvf small,.ab-t small,.dv3t small,.bck p,.bapp>p,.dem-t small,.cw-rt small,.pr-h p,.bvh p,.tvh p,.g3-f,.chg-p,.pcd-h p,.cw-hint,.cw-note,.dm-s,#demokt,.pf-id small,.anote,.pnote){color:#a1a1aa!important}
+html.dark :is(.tchips button,.bcb-c,.cw-bk,.cw-seg button[aria-checked="true"],.dm-seg button[aria-checked="true"]){background:#1f2737!important;color:#f5f5f7!important}
+html.dark .tchips button[aria-pressed="true"]{background:#f5f5f7!important;color:#0b0f17!important}
+html.dark :is(input,textarea,.cw-mac,.dm-f input,.pdec .fld input,.cw-in){background:#0f141d!important;color:#f5f5f7!important;border-color:#2a3345!important}
+html.dark .cw-in{box-shadow:inset 0 0 0 1.5px #2a3345!important}
+html.dark :is(.cw-tabs,.cw-st,.cw-b){background:#121927!important;border-color:#232c3d!important}
+html.dark .cw-tabs button[aria-selected="true"]{color:#f5f5f7}html.dark .cw-seg,html.dark .dm-seg,html.dark .mseg{background:#0f141d!important}
+html.dark .cw-msg{background:#1f2737;color:#e5e5ea}
+html.dark :is(.tvt,.ctut-th,.vid.vid2){background:linear-gradient(180deg,#2a3345 0%,#202838 60%,#1a2130 100%)!important}
+html.dark :is(.tvt img.tvlogo,.ctut-th img.tvlogo,.vid.vid2 .tvlogo){filter:invert(1)}
+html.dark #v-depannage .steps{background:rgba(22,29,42,.85)!important}html.dark #v-depannage .stp.on{background:#f5f5f7!important;color:#0b0f17!important}html.dark #v-depannage .stp.on i{background:#0b0f17!important;color:#fff!important}
+html.dark .r3+.r3::before{background:#232c3d!important}
+html.dark #plk b{color:#f5f5f7}
+html.dark .pf-ph{background:#1f2737}html.dark .pf-l a{color:#e5e5ea}html.dark .pf-l a:hover{background:#1f2737}html.dark :is(.pf-h,.pf-l){border-color:#232c3d}
+html.dark .toast{background:#f5f5f7;color:#0b0f17}
+html.dark .btn{--ink:#1d1d1f}html.dark .pc2 .btn:not(.gl2){color:#1d1d1f!important}
 
 </style>
 </body>
