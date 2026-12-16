@@ -842,6 +842,11 @@ calc(100vh - 330px));min-height:520px}
 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.5m12.5-10-4 17-8.5-7m12.5-10L9 13.5v6l3.5-3.5"/></svg>Écrire sur Telegram</a><span
 class="ab-live"><i></i>Équipe en ligne · 5 à 10 min</span></div></div>
 </section>
+<div class="tg astg"><a class="tgb" href="#" data-soon="Lien du canal Telegram à ajouter">
+<span class="tgi"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6l3-15c.2-1-.8-1.7-1.5-1.1zM9.6 14.3l8.2-7.2-6.4 8.3-.3 3.1z"/></svg></span>
+<span><h3>Le canal officiel OPLI TV</h3><p>Mises à jour, exclus et nouveautés.</p></span>
+<span class="btn">Rejoindre<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-left:6px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
+</a></div>
 <div class="ast-h ast-h2" id="diag"><h2>Diagnostic guidé</h2><p>Répondez à quelques questions : l'assistant vous guide pas à pas, puis prépare votre message pour notre équipe
 si besoin.</p></div>
 <div class="chat">
@@ -4105,6 +4110,26 @@ html.dark .tsrch{background:rgba(255,255,255,.08)!important}
 .tgv-re{background:rgba(255,255,255,.14);color:#fff}.tgv-re:hover{background:rgba(255,255,255,.24)}
 @media(max-width:620px){.tgv{padding:12px}.tgv-box{aspect-ratio:auto;height:min(560px,82vh)}.tgv-cap{font-size:14.5px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.tgv-sc,.tgv-end{transition:none}.tgv-res,.tgv-m{animation:none!important;opacity:1!important}.tgv-m.t{display:none}}
+
+/* ---------- Canal Telegram : arrondis propres, un peu plus grand, aussi dans Assistance ---------- */
+:is(#video,#v-assistance) .tg{display:block!important;margin:14px 0 0!important}
+#v-assistance .tg{margin:14px 0 0!important}
+:is(#video,#v-assistance) .tg .tgb{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;padding:14px 14px 14px 16px!important;border:none!important;border-radius:999px!important;min-height:0!important;color:#fff!important;background:linear-gradient(105deg,#13203a 0%,#183a68 46%,#1f6fbf 80%,#2aabee 100%) border-box!important;-webkit-mask-image:-webkit-radial-gradient(white,black);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 26px rgba(24,58,104,.22)!important;text-decoration:none}
+:is(#video,#v-assistance) .tg .tgb::before{content:"";position:absolute;right:-30px;top:-70px;width:280px;height:200px;z-index:-1;background:radial-gradient(closest-side,rgba(130,205,255,.45),rgba(130,205,255,0));pointer-events:none}
+:is(#video,#v-assistance) .tg .tgb::after{display:none!important}
+:is(#video,#v-assistance) .tg .tgi{width:54px!important;height:54px!important;flex:none;border-radius:50%!important;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#41c3f6,#1b8cd4)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.22)}
+:is(#video,#v-assistance) .tg .tgi svg{width:24px;height:24px}
+:is(#video,#v-assistance) .tg h3{font-size:18.5px!important;color:#fff!important;letter-spacing:-.01em;margin:0!important;line-height:1.2}
+:is(#video,#v-assistance) .tg p{display:block;color:rgba(255,255,255,.72)!important;font-size:14px!important;margin:3px 0 0!important}
+:is(#video,#v-assistance) .tg .btn{margin-left:auto!important;flex:none;display:inline-flex;align-items:center;white-space:nowrap;background:#fff!important;color:#0b5fa5!important;padding:12px 20px!important;font-size:15px!important;border-radius:999px!important;box-shadow:none!important}
+@media(max-width:700px){
+:is(#video,#v-assistance) .tg .tgb{padding:10px 10px 10px 11px!important;gap:12px!important}
+:is(#video,#v-assistance) .tg p{display:none}
+:is(#video,#v-assistance) .tg h3{font-size:15.5px!important}
+:is(#video,#v-assistance) .tg .btn{padding:11px 15px!important;font-size:14px!important}
+:is(#video,#v-assistance) .tg .btn svg{display:none}
+:is(#video,#v-assistance) .tg .tgi{width:48px!important;height:48px!important}
+}
 
 </style>
 </body>
