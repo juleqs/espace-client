@@ -981,8 +981,7 @@ d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Demande envoyée</b><small>Pour
 <li><span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
 d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Date ajoutée à votre compte</b><small>Elle s'affichera ici automatiquement</small></div></li>
 </ol>
-<p class="cd-n">Vos identifiants sont valables <b>12 mois</b> à partir du jour où vous les avez reçus.</p>
-<a class="tlink exq" href="#assistance" data-req="exp">Un problème avec votre date d'expiration ? Faites-le-nous savoir <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+<a class="tlink exq" href="#assistance" data-req="exp">Un souci avec cette date ? <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
 stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 </div>
 <div class="chg chg2">
@@ -2797,7 +2796,7 @@ function showDate(iso,anim){sp&&sp.stop();box.classList.remove('pend','sent');co
  setTimeout(()=>arc.style.strokeDashoffset=(326.7*(1-Math.min(left,365)/365)).toFixed(1),60);
  ex.innerHTML='';if(left<=30){const w=$('.rnw-go');const a=document.createElement('a');a.className='cd-go wa';a.textContent='Renouveler 12 mois sur WhatsApp';a.href=w?w.href:'#';
 a.target='_blank';a.rel='noopener';ex.appendChild(a);}
- else{ex.innerHTML='<p class="cd-s ok">Pensez à renouveler quelques jours avant la fin pour ne pas être coupé.</p>';}
+ else{ex.innerHTML='';}
  box.classList.remove('is-ok','is-soon','is-past');
  if(left===0){st.textContent='Abonnement expiré : renouvelez pour continuer.';st.className='past';arc.style.stroke='#ff3b30';bd.textContent='Expiré';box.classList.add('is-past');
 }
@@ -3586,6 +3585,27 @@ html.lg-on .lg{background:linear-gradient(180deg,#ffffff 0%,#f2f7fb 20%,#e1ecf6 
 @media(max-width:1000px){.bpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.bpg{grid-template-columns:1fr;gap:10px}.ab-r.bpc{min-height:96px;padding:0 14px 0 18px}.ab-r.bpc img{width:58%}.ab-r.bpc .ab-t b{font-size:17px}}
 .ab-r.bpc .ab-a{margin-left:auto}
+
+/* ---------- Mes accès : bulle expiration dans le style de la bulle renouvellement ---------- */
+#exc.exc{color:#fff;background:radial-gradient(70% 90% at 100% 0%,rgba(77,163,255,.26),rgba(77,163,255,0) 60%),linear-gradient(135deg,#25364b 0%,#1c2533 100%)!important;box-shadow:0 14px 36px rgba(37,54,75,.18)!important;border-radius:28px!important;justify-content:center}
+#exc.exc::before{background:radial-gradient(circle,rgba(10,132,255,.22),rgba(10,132,255,0) 65%)!important}
+#exc .exh h3{color:#fff;font-size:19px}
+#exc .exb{background:rgba(255,255,255,.1)!important;color:#fff!important}
+#exc.is-ok .exb{background:rgba(48,209,88,.14)!important;color:#5fe08a!important;box-shadow:inset 0 0 0 1px rgba(48,209,88,.3)}
+#exc.is-soon .exb{background:rgba(255,159,10,.14)!important;color:#ffb340!important}
+#exc.is-past .exb{background:rgba(255,69,58,.14)!important;color:#ff6961!important}
+#exc .cd{width:170px;height:170px;margin:26px auto 18px!important}
+#exc .cd-r{filter:drop-shadow(0 0 12px rgba(10,132,255,.45))!important}
+#exc .cd-r circle:first-of-type{stroke:rgba(255,255,255,.1)!important}
+#exc .cd-in b{color:#fff;font-size:48px}
+#exc .cd-in small{color:rgba(255,255,255,.6);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+#exc .cd-t small{color:rgba(255,255,255,.6)}
+#exc .cd-t b{color:#fff;font-size:22px}
+#exc .cd-t .ok{color:#5fe08a}#exc .cd-t .soon{color:#ffb340}#exc .cd-t .past{color:#ff6961}
+#exc .exa:empty{display:none}
+#exc .cd-go.wa{background:#30d158!important;color:#06210f!important}
+#exc .exq{color:rgba(255,255,255,.7)!important;font-size:14px;margin-top:18px}
+#exc .exq:hover{color:#fff!important}
 
 </style>
 </body>
