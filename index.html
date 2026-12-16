@@ -1042,7 +1042,7 @@ transparent 0%,rgba(0,0,0,.35) 35%,#000 80%);mask-image:linear-gradient(90deg,tr
 <section class="sec abv" id="abonnement" aria-labelledby="habo">
 <div class="pr-h"><h1 id="habo">Mon abonnement<span>.</span></h1><p>Votre formule, votre date d'expiration et vos raccourcis.</p></div>
 <section class="sub-card" aria-label="Mon abonnement">
-<div class="sub-bg" aria-hidden="true"><img src="img/cinema-salle.webp" alt=""></div>
+<div class="sub-bg" aria-hidden="true"><i class="sb1"></i><i class="sb2"></i><i class="sb3"></i></div>
 <div class="sub-top"><span class="sub-lab">Mon abonnement</span><img class="sub-logo" src="logo-oplitv.png" alt="" aria-hidden="true"></div>
 <div class="sub-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cd6ff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient></defs><circle class="sub-trk" cx="100" cy="100" r="84"/><circle id="subarc" class="sub-arc" cx="100" cy="100" r="84" stroke-dasharray="527.8" stroke-dashoffset="527.8" transform="rotate(-90 100 100)"/></svg><div><b id="subd">–</b><small>Jours restants</small></div></div>
 <span class="sub-st"><i></i><em id="subst">Abonnement actif</em></span>
@@ -3107,6 +3107,7 @@ function CKS(p,a){
      ['Générez une nouvelle URL',"Puis remplacez l'adresse du serveur.",L_GEN],
      ['Décrivez votre souci',"L'assistant vous guide, puis prépare votre message pour l'équipe.",L_AST]]};
  return C[p]||C.autre;}
+const PBIMG={cx:'identifiants.webp',noir:'hero-scene.webp',lent:'scene-serie.webp',msg:'bug.webp',ch:'cinema-salle.webp',autre:'assistance.webp'},PBPOS={cx:'35% 65%',noir:'50% 45%',msg:'60% 50%',ch:'50% 60%',autre:'50% 40%'};
 const W={step:1,pb:null,dv:null,ap:null,done:{}};const wiz=$('#wiz');
 const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const pbIco=p=>`<span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.ic}</svg></span>`;
@@ -3116,7 +3117,7 @@ function setSteps(){$$('#v-depannage .stp').forEach(s=>{const n=+s.dataset.s;s.c
 function go(st){W.step=st;render();const t=$('#v-depannage .steps');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth',block:'start'});}
 function render(){setSteps();let h='';const P=PB[W.pb],D=DV[W.dv],A=W.ap;
  $('#wq1').style.display=W.step===1?'':'none';
- if(W.step===1){h=`<div class="grid2">${PB.map((p,i)=>`<button class="opt opt2 optp" data-pb="${i}">${pbIco(p)}<span><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></span>${CHEV}</button>`).join('')}</div>`;}
+ if(W.step===1){h=`<div class="bpg">${PB.map((p,i)=>`<button type="button" class="ab-r bpc" data-pb="${i}"><img src="img/${PBIMG[p.id]}" alt="" loading="lazy" decoding="async" style="object-position:${PBPOS[p.id]||'50% 50%'}"><span class="ab-t"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span><span class="ab-a">${ARR}</span></button>`).join('')}</div>`;}
  if(W.step===2){
   h=`<div class="bpk">${pbIco(P)}<span><small>Votre problème</small><b>${esc(P.t)}</b></span><button type="button" class="tlink" data-go="1">Modifier</button></div>`;
   if(W.dv==null){h+=`<p class="wq">Sur quel appareil ?</p><div class="grid2">${DV.map((d,i)=>`<button class="opt opt2 optd" data-dv="${i}"><img class="odv" src="img/${d.im}.webp" alt="" loading="lazy"><span><h4>${esc(d.t)}</h4><p>${esc(d.d)}</p></span>${CHEV}</button>`).join('')}</div>`;}
@@ -3533,9 +3534,16 @@ html.lg-on .lg{background:linear-gradient(180deg,#ffffff 0%,#f2f7fb 20%,#e1ecf6 
 /* ---------- Mon abonnement : carte statut façon Whoop ---------- */
 .sub-card{position:relative;overflow:hidden;isolation:isolate;max-width:680px;margin:0 auto;padding:26px 30px 22px;border-radius:32px;color:#fff;text-align:center;background:#0b0f17;box-shadow:0 24px 60px rgba(11,15,23,.3),inset 0 0 0 1px rgba(255,255,255,.07)}
 .sub-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.sub-bg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%;opacity:.42;filter:saturate(.85) blur(1px);transform:scale(1.06);animation:subkb 24s ease-in-out infinite alternate}
-@keyframes subkb{to{transform:scale(1.14) translateY(-2%)}}
-.sub-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 38% at 50% 0%,rgba(10,132,255,.25),rgba(10,132,255,0) 70%),linear-gradient(180deg,rgba(11,15,23,.2) 0%,rgba(11,15,23,.55) 40%,rgba(11,15,23,.92) 66%,#0b0f17 82%)}
+.sub-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform}
+.sub-bg .sb1{width:62%;height:62%;left:-12%;top:-22%;background:radial-gradient(circle,#0a6cff 0%,rgba(10,108,255,0) 70%);animation:subb1 22s ease-in-out infinite alternate}
+.sub-bg .sb2{width:55%;height:55%;right:-14%;top:4%;background:radial-gradient(circle,#5ac8fa 0%,rgba(90,200,250,0) 70%);opacity:.32;animation:subb2 26s ease-in-out infinite alternate}
+.sub-bg .sb3{width:70%;height:50%;left:18%;top:34%;background:radial-gradient(circle,#5e5ce6 0%,rgba(94,92,230,0) 70%);opacity:.22;animation:subb3 30s ease-in-out infinite alternate}
+@keyframes subb1{to{transform:translate(18%,14%) scale(1.15)}}
+@keyframes subb2{to{transform:translate(-22%,12%) scale(.9)}}
+@keyframes subb3{to{transform:translate(-10%,-16%) scale(1.1)}}
+.sub-card::before{background:linear-gradient(180deg,rgba(11,15,23,0) 0%,rgba(11,15,23,.25) 45%,rgba(11,15,23,.85) 70%,#0b0f17 86%)!important}
+.sub-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:3px 3px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+@media(prefers-reduced-motion:reduce){.sub-bg i{animation:none}}
 .sub-top{display:flex;align-items:center;justify-content:space-between}
 .sub-lab{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .sub-logo{height:18px;width:auto;filter:invert(1);opacity:.9}
@@ -3565,9 +3573,19 @@ html.lg-on .lg{background:linear-gradient(180deg,#ffffff 0%,#f2f7fb 20%,#e1ecf6 
 .sub-inf dl{margin:6px 0 0}.sub-inf dl>div{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-top:1px solid rgba(255,255,255,.07);font-size:14.5px}
 .sub-inf dt{color:rgba(255,255,255,.55)}.sub-inf dd{margin:0;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:620px){.sub-card{padding:20px 18px 16px;border-radius:26px}.sub-ring{width:200px;height:200px}.sub-ring b{font-size:62px}.sub-met b{font-size:14.5px}.sub-met small{font-size:10px;letter-spacing:.1em}.sub-logo{height:15px}}
-@media(prefers-reduced-motion:reduce){.sub-bg img{animation:none}}
 /* Mes accès : utilisateur visible */
 .idu{color:#1d1d1f!important;letter-spacing:.02em}
+
+/* ---------- Bug v4 : bulles problème façon raccourcis (dégradé blanc + image) ---------- */
+.bpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ab-r.bpc{width:100%;border:none;font:inherit;text-align:left;cursor:pointer;min-height:132px;padding:0 18px 0 24px}
+.ab-r.bpc img{width:64%;max-width:none}
+.ab-r.bpc .ab-t b{font-size:19px}.ab-r.bpc .ab-t small{font-size:14px}
+.ab-r.bpc .ab-a{width:42px;height:42px}
+.ab-r.bpc:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+@media(max-width:1000px){.bpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bpg{grid-template-columns:1fr;gap:10px}.ab-r.bpc{min-height:96px;padding:0 14px 0 18px}.ab-r.bpc img{width:58%}.ab-r.bpc .ab-t b{font-size:17px}}
+.ab-r.bpc .ab-a{margin-left:auto}
 
 </style>
 </body>
