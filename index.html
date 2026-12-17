@@ -4515,7 +4515,7 @@ const mail=$('#lgmail'),h1=$('#lgh1'),otp=$$('#lgotp input');let email='',tm=nul
 const err=(el,msg)=>{el.classList.add('err');el.textContent=msg};
 function timer(){const b=$('#lgre');let t=30;b.disabled=true;clearInterval(tm);b.textContent='Renvoyer le code (30 s)';
  tm=setInterval(()=>{t--;if(t<=0){clearInterval(tm);b.disabled=false;b.textContent='Renvoyer le code'}else b.textContent=`Renvoyer le code (${t} s)`},1000)}
-const UNKNOWN='Malheureusement, cette adresse e-mail n\'est associée à aucun abonnement OPLI TV.';
+const UNKNOWN='Malheureusement, cette adresse e-mail est incorrecte.';
 /* Vérifie d'abord que l'e-mail est dans la table admin_abonnements (fonction email_autorise), puis envoie le code. */
 async function send(v){await ready;const ok=await sb.rpc('email_autorise',{e:v});if(ok.error)return{error:ok.error};if(ok.data!==true)return{error:{unknown:true}};return sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}})}
 /* Étape 1 : envoi du code */
