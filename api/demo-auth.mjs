@@ -25,10 +25,11 @@ const ORIGINAL_CARD = "<section class=\"sub-card\" aria-label=\"Mon abonnement\"
 
 const UI_JS = "(()=>{const boxes=[...document.querySelectorAll('#lgotp input')];function distribute(value,start){const digits=value.replace(/[^0-9]/g,'').slice(0,6-start);if(!digits)return;for(let i=0;i<digits.length;i++)boxes[start+i].value=digits[i];boxes[Math.min(start+digits.length,5)]?.focus()}boxes.forEach((box,i)=>{box.addEventListener('input',()=>{const v=box.value.replace(/[^0-9]/g,'');box.value='';distribute(v,i)});box.addEventListener('paste',e=>{e.preventDefault();distribute(e.clipboardData?.getData('text')||'',i)});box.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!box.value&&i>0)boxes[i-1].focus()})});const slides=[...document.querySelectorAll('.lg-r .hsl')];if(slides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;setInterval(()=>{slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on')},8000)}})();";
 const UI_WRAP = ".demo-root{max-width:1250px;margin:0 auto;padding:24px clamp(20px,4vw,52px) 50px}.demo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:16px}.demo-top img{height:30px;width:auto}.demo-top form{margin:0}.demo-top button{width:auto;margin:0;padding:0 20px;height:42px}.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.demo-grid .sub-card{width:100%}.demo-text{font-size:13px;color:var(--mut);margin:12px 0}.demo-note{margin-top:14px;color:#86868b;font-size:13px;text-align:center}.lg-top img{object-fit:contain} .lg-mail span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lg-otp input{min-width:0}.lg-row form{margin:0}.lg-row a{text-decoration:none}.lg-help{font-size:13px}.lg-demo{font-size:13px}.sub-inf dd{overflow-wrap:anywhere}.sub-inf summary{gap:10px}@media(max-width:900px){.demo-grid{grid-template-columns:1fr}.demo-root{padding:20px 18px 40px}.demo-top{margin-bottom:24px}.demo-top img{height:24px}.demo-top button{font-size:14px;padding:0 14px}.demo-grid .sub-card{max-width:680px}}";
+const NAV_CSS = ".demo-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 28px;border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:12px}.demo-nav a{font-size:14px;font-weight:600;color:var(--mut,#a2a8b4);text-decoration:none;padding:10px 13px;border-radius:10px;white-space:nowrap}.demo-nav a[aria-current=\"page\"]{background:#087df4;color:white}.demo-panel{box-sizing:border-box;min-width:0;border-radius:22px;border:1px solid rgba(128,128,128,.22);background:rgba(128,128,128,.05);padding:24px;scroll-margin-top:20px}.demo-panel h2{font-size:20px;margin:0 0 20px}.demo-remaining{font-size:40px;font-weight:700;line-height:1.1;margin:4px 0 12px}.demo-remaining span{font-size:15px;font-weight:400;color:var(--mut,#a2a8b4)}.demo-meta{font-size:14px;color:var(--mut,#a2a8b4);margin:0 0 22px}.demo-action,.demo-secondary{display:inline-flex;align-items:center;min-height:42px;font-size:14px;font-weight:600;padding:9px 14px;border-radius:12px;text-decoration:none;box-sizing:border-box;margin:4px 8px 0 0}.demo-action{background:#087df4;color:#fff}.demo-secondary{color:#5fa8ff;border:1px solid rgba(95,168,255,.25)}.demo-fields{margin:0 0 18px}.demo-fields>div{padding:14px 0;border-bottom:1px solid rgba(128,128,128,.2)}.demo-fields dt{font-size:12px;color:var(--mut,#a2a8b4);margin-bottom:6px}.demo-fields dd{margin:0;font-size:16px;overflow-wrap:anywhere}.demo-fields code{font-family:monospace;font-size:16px}.demo-fields summary{color:#5fa8ff;cursor:pointer;overflow-wrap:anywhere;margin-bottom:6px}@media(max-width:600px){.demo-nav{gap:4px;margin-bottom:20px}.demo-nav a{font-size:13px;padding:10px 9px}.demo-panel{padding:18px}.demo-remaining{font-size:34px}.demo-fields dd{font-size:15px}}";
 const page = (title,body,status=200,extra={},loginScreen=false) => {
  const nonce=crypto.randomUUID().replace(/-/g,"");
  const csp=headers["Content-Security-Policy"]+"; script-src 'nonce-"+nonce+"'";
- return new Response(`<!doctype html><html lang="fr" class="${loginScreen?"lg-on":""}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} — OPLI TV</title><style>${ORIGINAL_CSS}\n${UI_WRAP}</style></head><body>${body}${loginScreen?'<script nonce="'+nonce+'">'+UI_JS+'</script>':""}</body></html>`,{status,headers:{...headers,"Content-Security-Policy":csp,...extra}});
+ return new Response(`<!doctype html><html lang="fr" class="${loginScreen?"lg-on":""}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} — OPLI TV</title><style>${ORIGINAL_CSS}\n${UI_WRAP}\n${NAV_CSS}</style></head><body>${body}${loginScreen?'<script nonce="'+nonce+'">'+UI_JS+'</script>':""}</body></html>`,{status,headers:{...headers,"Content-Security-Policy":csp,...extra}});
 };
 function authMarkup(email="",notice="",step=1) {
  let html=ORIGINAL_LOGIN.replaceAll("__DEMO_MAIL__",esc(email));
@@ -50,7 +51,7 @@ async function auth(endpoint, body, token) {
 const days = date => Math.max(0,Math.ceil((Date.parse(date+"T00:00:00Z")-Date.now())/86400000));
 const displayDate = date => new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
 
-function profile(email) {
+function profile(email,view='accueil') {
  const samples=[["Abonnement 1","DEMO-001","DEMO-FICTIF-001","2027-06-01","2026-06-01"],["Abonnement 2","DEMO-002","DEMO-FICTIF-002","2027-12-01","2026-12-01"]];
  const cards=samples.map(([name,id,pwd,date,created],i)=>{
    const remain=days(date),offset=(527.8*(1-Math.min(365,remain)/365)).toFixed(1);
@@ -70,7 +71,17 @@ function profile(email) {
    if(!remain)card=card.replace('class="sub-card"','class="sub-card past"');
    return card;
  }).join("");
- return page("Mon espace",`<main class="demo-root"><header class="demo-top"><img src="/logo-oplitv.png" alt="OPLI TV"><form method="post" action="${PATH}"><input type="hidden" name="action" value="logout"><button class="lg-go">Déconnexion</button></form></header><section class="sec abv"><div class="pr-h"><h1>Mon abonnement<span>.</span></h1><p>Votre formule et votre date d'expiration.</p></div><p class="demo-text">Démonstration · Données fictives uniquement · ${esc(email)}</p><div class="demo-grid">${cards}</div></section></main>`);
+
+ const tabs=[["accueil","Mon espace"],["acces","Mes accès"],["abonnement","Mon abonnement"]];
+ const active=tabs.some(t=>t[0]===view)?view:"accueil";
+ const menu=tabs.map(([key,label])=>'<a href="'+PATH+'?view='+key+'" '+(active===key?'aria-current="page"':'')+'>'+label+'</a>').join("");
+ const home=samples.map(([name,id,pwd,date],i)=>'<article class="demo-panel"><h2>'+esc(name)+'</h2><p class="demo-remaining">'+days(date)+' <span>jours restants</span></p><p class="demo-meta">Expiration : '+displayDate(date)+'</p><a class="demo-action" href="'+PATH+'?view=acces#access-'+(i+1)+'">Mes accès</a><a class="demo-secondary" href="'+PATH+'?view=abonnement">Mon abonnement</a></article>').join("");
+ const access=samples.map(([name,id,pwd,date],i)=>'<article class="demo-panel" id="access-'+(i+1)+'"><h2>'+esc(name)+'</h2><dl class="demo-fields"><div><dt>Adresse e-mail de test</dt><dd>'+esc(email)+'</dd></div><div><dt>Utilisateur</dt><dd><code>'+esc(id)+'</code></dd></div><div><dt>Mot de passe fictif</dt><dd><details><summary>Afficher le mot de passe</summary><code>'+esc(pwd)+'</code></details></dd></div><div><dt>Date d’expiration</dt><dd>'+displayDate(date)+'</dd></div></dl><a class="demo-secondary" href="'+PATH+'?view=abonnement">Voir mon abonnement</a></article>').join("");
+ const heading=active==="accueil"?"Mon espace":active==="acces"?"Mes accès":"Mon abonnement";
+ const description=active==="accueil"?"Retrouvez vos deux abonnements de test.":active==="acces"?"Retrouvez vos identifiants de démonstration.":"Votre formule et votre date d’expiration.";
+ const body=active==="accueil"?home:active==="acces"?access:cards;
+ return page(heading,'<main class="demo-root"><header class="demo-top"><img src="/logo-oplitv.png" alt="OPLI TV"><form method="post" action="'+PATH+'"><input type="hidden" name="action" value="logout"><button class="lg-go">Déconnexion</button></form></header><nav class="demo-nav" aria-label="Navigation de l’espace client">'+menu+'</nav><section class="sec abv"><div class="pr-h"><h1>'+heading+'<span>.</span></h1><p>'+description+'</p></div><p class="demo-text">Démonstration · Données fictives uniquement · '+esc(email)+'</p><div class="demo-grid">'+body+'</div></section></main>');
+
 }
 export async function GET(request) {
  if (!configured()) return unavailable();
@@ -78,7 +89,7 @@ export async function GET(request) {
  if (!token) return login();
  try {
    const user=await auth("/user",undefined,token);
-   if(user.ok && allowed(user.data.email)) return profile(user.data.email);
+   if(user.ok && allowed(user.data.email)) return profile(user.data.email,new URL(request.url).searchParams.get("view")||"accueil");
  }catch{}
  return redirect(cookie("",0));
 }
