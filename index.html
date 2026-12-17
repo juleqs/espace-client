@@ -4532,8 +4532,9 @@ $('#lgf2').addEventListener('submit',async e=>{e.preventDefault();e.stopImmediat
  await ready;const r=await sb.auth.verifyOtp({email,token:c,type:'email'});
  if(r.error){const g=$('#lgotp');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');err(h,'Code incorrect ou expiré. Vérifiez-le ou demandez un nouveau code.');return}
  h.classList.remove('err');step(2);
- const q=await sb.from('admin_abonnements').select('identifiant,expiration').order('expiration',{ascending:false});
- try{sessionStorage.setItem('opli_email',email);sessionStorage.setItem('opli_accounts',JSON.stringify(q.data||[]))}catch(x){}
+ const q=await sb.from('admin_abonnements').select('email,identifiant,expiration').order('expiration',{ascending:false});
+ const mine=(q.data||[]).filter(r=>String(r.email||'').trim().toLowerCase()===email).map(r=>({identifiant:r.identifiant,expiration:r.expiration}));
+ try{sessionStorage.setItem('opli_email',email);sessionStorage.setItem('opli_accounts',JSON.stringify(mine))}catch(x){}
  setTimeout(()=>{if(location.hash==='#connexion')history.replaceState(null,'',location.pathname+location.search);location.reload()},900);},true);
 /* Renvoyer le code */
 $('#lgre').addEventListener('click',async e=>{e.stopImmediatePropagation();timer();const h=$('#lgh2');h.classList.remove('err');
@@ -4544,8 +4545,9 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-logout]'
 /* Session expirée ou supprimée : retour à l'écran de connexion. Sinon, mise à jour des comptes pour la prochaine ouverture. */
 if(window.OPLI_EMAIL&&!document.documentElement.classList.contains('lg-on'))ready.then(async()=>{const{data}=await sb.auth.getSession();
  if(!data.session){try{sessionStorage.removeItem('opli_email');sessionStorage.removeItem('opli_accounts')}catch(x){}location.reload();return}
- const q=await sb.from('admin_abonnements').select('identifiant,expiration').order('expiration',{ascending:false});
- if(!q.error)try{sessionStorage.setItem('opli_accounts',JSON.stringify(q.data||[]))}catch(x){}}).catch(()=>{});
+ const me=String(data.session.user&&data.session.user.email||window.OPLI_EMAIL||'').toLowerCase();
+ const q=await sb.from('admin_abonnements').select('email,identifiant,expiration').order('expiration',{ascending:false});
+ if(!q.error)try{sessionStorage.setItem('opli_accounts',JSON.stringify((q.data||[]).filter(r=>String(r.email||'').trim().toLowerCase()===me).map(r=>({identifiant:r.identifiant,expiration:r.expiration}))))}catch(x){}}).catch(()=>{});
 /* La démo affiche « n'importe quel code fonctionne » : on retire cette mention en mode réel. */
 $$('#lg2 small, #lg2 p').forEach(el=>{if(/n'importe quel code/i.test(el.textContent))el.remove()});
 })();
