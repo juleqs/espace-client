@@ -4396,6 +4396,9 @@ html.dark .cw-macok p{color:#a1a1aa}
 
 /* Mode connecté : pas de donnée « connexions » dans la base, on masque cette case */
 .sb-live .sub-met{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sb-live .sub-met>div:nth-child(3){display:none!important}
+/* Mode connecté : la carte Mes identifiants ne montre que l'identifiant */
+.sb-live .ag3 .g3 .arow.r3:has(.cururl),.sb-live .ag3 .g3 .arow.idr,.sb-live .ag3 [data-reveal],.sb-live #ahint{display:none!important}
+.sb-live .ag3 .g3 .arow.r3:has([data-idv="user"]){border-top:none!important}
 </style>
 <script>
 /* OPLI TV · couche PREMIUM : apparition en cascade des blocs de la page */
@@ -4550,6 +4553,15 @@ if(window.OPLI_EMAIL&&!document.documentElement.classList.contains('lg-on'))read
  if(!q.error)try{sessionStorage.setItem('opli_accounts',JSON.stringify((q.data||[]).filter(r=>String(r.email||'').trim().toLowerCase()===me).map(r=>({identifiant:r.identifiant,expiration:r.expiration}))))}catch(x){}}).catch(()=>{});
 /* La démo affiche « n'importe quel code fonctionne » : on retire cette mention en mode réel. */
 $$('#lg2 small, #lg2 p').forEach(el=>{if(/n'importe quel code/i.test(el.textContent))el.remove()});
+})();
+/* ===== Mes accès (mode connecté) : seul l'identifiant réel est affiché ; ni mot de passe ni URL ===== */
+(()=>{if(!document.documentElement.classList.contains('sb-live')||!window.OPLI_ACCOUNTS)return;
+let cur=0;const idOf=()=>((window.OPLI_ACCOUNTS[cur]||{}).user)||'';
+const paint=()=>document.querySelectorAll('[data-idv="user"]').forEach(e=>e.textContent=idOf());
+paint();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpv="user"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const v=idOf();(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{const t=b.textContent;b.textContent='Copié';setTimeout(()=>b.textContent=t,1400)}).catch(()=>{})},true);
+const prev=window.OPLI_setAcc;if(prev)window.OPLI_setAcc=i=>{cur=i;prev(i);paint()};
 })();
 </script>
 </body>
