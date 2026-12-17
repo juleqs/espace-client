@@ -51,8 +51,22 @@ async function auth(endpoint, body, token) {
 const days = date => Math.max(0,Math.ceil((Date.parse(date+"T00:00:00Z")-Date.now())/86400000));
 const displayDate = date => new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
 
-function profile(email,view='accueil') {
- const samples=[["Abonnement 1","DEMO-001","DEMO-FICTIF-001","2027-06-01","2026-06-01"],["Abonnement 2","DEMO-002","DEMO-FICTIF-002","2027-12-01","2026-12-01"]];
+// Demo-only records. Never query the historical import or any customer tables.
+async function readShowcase(token) {
+ const endpoint = new URL("/rest/v1/opli_showcase_subscriptions_v1",URL_BASE);
+ endpoint.searchParams.set("select","demo_id,label,demo_access_code,created_on,expires_on");
+ endpoint.searchParams.set("order","demo_id.asc");
+ const response = await fetch(endpoint,{headers:{apikey:process.env.DEMO_AUTH_PUBLISHABLE_KEY,Authorization:"Bearer "+token,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(10000)});
+ if(!response.ok) throw Error("showcase unavailable");
+ const rows=await response.json();
+ if(!Array.isArray(rows)||rows.length>3) throw Error("showcase invalid");
+ return rows.map(row=>{
+  if(!/^DEMO-00[123]$/.test(row.demo_id)||row.demo_access_code!==row.demo_id.replace("DEMO-","DEMO-FICTIF-")||!/^Abonnement [123]$/.test(row.label)||!/^\d{4}-\d{2}-\d{2}$/.test(row.created_on)||!/^\d{4}-\d{2}-\d{2}$/.test(row.expires_on)||!Number.isFinite(Date.parse(row.created_on))||!Number.isFinite(Date.parse(row.expires_on)))throw Error("invalid demo row");
+  return [row.label,row.demo_id,row.demo_access_code,row.expires_on,row.created_on];
+ });
+}
+
+function profile(email,view='accueil',samples=[]) {
  const cards=samples.map(([name,id,pwd,date,created],i)=>{
    const remain=days(date),offset=(527.8*(1-Math.min(365,remain)/365)).toFixed(1);
    let card=ORIGINAL_CARD.replace("Mon abonnement</span>",name+"</span>")
@@ -89,7 +103,12 @@ export async function GET(request) {
  if (!token) return login();
  try {
    const user=await auth("/user",undefined,token);
-   if(user.ok && allowed(user.data.email)) return profile(user.data.email,new URL(request.url).searchParams.get("view")||"accueil");
+   if(user.ok && allowed(user.data.email)) {
+     let samples=[];
+     try{ samples=await readShowcase(token); }catch{ return page("Service indisponible","<main class=\"demo-root\"><h1>Vitrine temporairement indisponible</h1><p>Les données de démonstration n’ont pas pu être récupérées.</p><a href=\"/api/demo-auth\">Réessayer</a></main>",503); }
+     if(!samples.length) return page("Aucun abonnement","<main class=\"demo-root\"><h1>Aucun abonnement de démonstration</h1><p>Ce compte n’est associé à aucune fiche de la vitrine.</p></main>",403);
+     return profile(user.data.email,new URL(request.url).searchParams.get("view")||"accueil",samples);
+   }
  }catch{}
  return redirect(cookie("",0));
 }
