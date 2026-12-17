@@ -34,6 +34,7 @@ Les points d'accroche sont déjà prévus dans le code, avec des commentaires «
 | Élément | Aujourd'hui | Prévu pour la production |
 |---|---|---|
 | Connexion | E-mail gardé dans `sessionStorage` (`opli_email`) | `POST /api/auth/code` puis `POST /api/auth/verify` (code à 6 chiffres, cookie de session) |
+| Comptes du client (même e-mail) | Deux comptes d'exemple | `window.OPLI_ACCOUNTS=[{user, exp:'AAAA-MM-JJ', created?, f, cu, cm}]` : menu du profil « Mes comptes » et carte Mon abonnement |
 | Données du client | Valeurs d'exemple | Variables injectées par le serveur : `window.OPLI_EMAIL`, `OPLI_USER`, `OPLI_PASS`, `OPLI_EXPIRY` (AAAA-MM-JJ), `OPLI_EXP_REQ`, `OPLI_CREATED`, `OPLI_CONN_MAX`, `OPLI_CONN_USED` |
 | Générer une nouvelle URL | Fenêtre de démonstration, adresses d'exemple | À définir |
 | Activation d'adresse MAC | `localStorage` (`opli_mac`) | `POST /api/mac` {application, mac} |
@@ -64,4 +65,6 @@ Aucune de ces routes `/api/…` n'existe encore.
 2. Faire un commit sur `main`.
 3. Vercel met le site en ligne automatiquement.
 
-Toutes les règles de style finales se trouvent dans le dernier bloc `<style>`, juste avant `</body>`.
+Toutes les règles de style finales se trouvent dans les derniers blocs, juste avant `</body>` : `<style id="premium">` (version premium : fond, verre dépoli, carte jours restants, ajouter un appareil, mes comptes) suivi de son `<script>`.
+
+Liens WhatsApp pré-remplis (wa.me/33749194919) : renouvellement, ajout d'un appareil (-10 %), ajout d'un compte.
