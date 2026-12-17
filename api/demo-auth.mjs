@@ -6,7 +6,7 @@ const headers = {
   "Cache-Control": "no-store, private",
   "Content-Type": "text/html; charset=utf-8",
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
+  "Referrer-Policy": "same-origin",
   "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 };
 const configured = () => process.env.VERCEL_ENV === "preview" &&
@@ -51,7 +51,7 @@ export async function GET(request) {
 export async function POST(request) {
  if(!configured()) return unavailable();
  const origin=request.headers.get("origin");
- if(!origin || origin!==new URL(request.url).origin || request.headers.get("sec-fetch-site")==="cross-site") return page("Requête refusée","<h1>Requête refusée</h1>",403);
+ if(origin!=="https://espace-client-git-staging-auth-demo-opli3.vercel.app" || (request.headers.get("sec-fetch-site") && request.headers.get("sec-fetch-site")!=="same-origin")) return page("Requête refusée","<h1>Requête refusée</h1>",403);
  try{
    const form=await request.formData();
    const action=form.get("action"), email=norm(form.get("email"));
