@@ -68,3 +68,11 @@ Aucune de ces routes `/api/…` n'existe encore.
 Toutes les règles de style finales se trouvent dans les derniers blocs, juste avant `</body>` : `<style id="premium">` (version premium : fond, verre dépoli, carte jours restants, ajouter un appareil, mes comptes) suivi de son `<script>`.
 
 Liens WhatsApp pré-remplis (wa.me/33749194919) : renouvellement, ajout d'un appareil (-10 %), ajout d'un compte.
+
+## 7. Connexion réelle (Supabase)
+
+- Configuration en haut de `index.html` : `window.OPLI_SB={url, anon}` (projet « Espace client admin »). Vide = mode démo.
+- Avant d'envoyer le code, le site appelle la fonction `public.email_autorise(e)` : seules les adresses présentes dans `admin_abonnements` reçoivent un code (modèle d'e-mail « Magic link or OTP » de Supabase, envoyé via Resend).
+- Après vérification du code, le site lit `admin_abonnements` (`identifiant`, `expiration`) ; la règle RLS `client_lit_son_abonnement` limite la lecture à la ligne du client connecté.
+- Le compte à rebours est calculé à partir de `expiration` et de la date du jour.
+- Les identifiants de playlist (mot de passe, URL) ne sont pas branchés : la page Mes accès affiche encore des valeurs d'exemple.

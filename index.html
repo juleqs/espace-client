@@ -69,6 +69,19 @@ img.mk{filter:none!important}
 (function(){var e=null;try{e=sessionStorage.getItem('opli_email');if(localStorage.getItem('opli_theme')==='dark')document.documentElement.classList.add('dark');}catch(x){}
 if(!e||location.hash==='#connexion')document.documentElement.classList.add('lg-on');window.OPLI_EMAIL=e;})();
 </script>
+<script>
+/* ===== Connexion Supabase : configuration =====
+   Remplir avec l'adresse du projet Supabase et sa clé « anon » (publique).
+   Laisser vide = mode démo (n'importe quel e-mail et code fonctionnent). */
+window.OPLI_SB={url:'https://cjkvwrraqdcmorpsxfik.supabase.co',anon:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqa3Z3cnJhcWRjbW9ycHN4ZmlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDExNTYsImV4cCI6MjExMzAxNzE1Nn0.dOEmtMyer_0QQA1mQLeqNJI9MuEGB3yrMfuiE8k-Lro'};
+/* Comptes du client mémorisés à la connexion (lus avant le reste de la page). */
+(function(){if(!window.OPLI_SB.url)return;var a=null;try{a=JSON.parse(sessionStorage.getItem('opli_accounts')||'null')}catch(x){}
+if(!Array.isArray(a)||!a.length)return;
+window.OPLI_ACCOUNTS=a.filter(function(c){return c&&c.expiration}).map(function(c){return{user:c.identifiant||'Mon compte',exp:String(c.expiration).slice(0,10),f:'12 mois'}});
+if(!window.OPLI_ACCOUNTS.length)return;
+var p=window.OPLI_ACCOUNTS[0];window.OPLI_EXPIRY=p.exp;window.OPLI_CREATED=p.created;
+document.documentElement.classList.add('sb-live');})();
+</script>
 </head>
 <body>
 <style>
@@ -4380,6 +4393,9 @@ html.dark .uav-ph,html.dark .uav-b{box-shadow:0 0 0 2px #151b26}
 .cw-macok b{display:block;font-size:18px;letter-spacing:-.01em}
 .cw-macok p{margin:6px 0 16px;font-size:14.5px;color:#6e6e73;line-height:1.4}
 html.dark .cw-macok p{color:#a1a1aa}
+
+/* Mode connecté : pas de donnée « connexions » dans la base, on masque cette case */
+.sb-live .sub-met{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sb-live .sub-met>div:nth-child(3){display:none!important}
 </style>
 <script>
 /* OPLI TV · couche PREMIUM : apparition en cascade des blocs de la page */
@@ -4484,6 +4500,55 @@ const MSG=`<div class="cw-macok"><span class="cw-macok-i"><svg width="26" height
 <b>Demande bien prise en compte</b><p>Votre adresse MAC sera activée sous 24 à 48 heures.</p></div>`;
 const fix=()=>{if(!ok.querySelector('.cw-tl'))return;const btn=ok.querySelector('[data-cwgo]');ok.innerHTML=MSG;if(btn)ok.appendChild(btn)};
 new MutationObserver(fix).observe(ok,{childList:true});fix();})();
+</script>
+<script>
+/* ===== Connexion Supabase : e-mail + code à 6 chiffres (envoyé par Resend via Supabase) =====
+   - Seules les adresses présentes dans la table admin_abonnements reçoivent un code (fonction email_autorise).
+   - À la connexion, les abonnements du client (identifiant, expiration) sont lus dans admin_abonnements (RLS : sa ligne seulement).
+   - Les identifiants de playlist restent hors de ce branchement. */
+(()=>{const CFG=window.OPLI_SB||{};if(!CFG.url||!CFG.anon)return;
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+let sb=null;const ready=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+ s.onload=()=>{sb=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,storageKey:'opli_sb'}});ok(sb)};s.onerror=()=>ko(new Error('cdn'));document.head.appendChild(s)});
+const step=k=>['#lg1','#lg2','#lg3'].forEach((s,j)=>{const e=$(s);if(e)e.hidden=j!==k});
+const mail=$('#lgmail'),h1=$('#lgh1'),otp=$$('#lgotp input');let email='',tm=null;
+const err=(el,msg)=>{el.classList.add('err');el.textContent=msg};
+function timer(){const b=$('#lgre');let t=30;b.disabled=true;clearInterval(tm);b.textContent='Renvoyer le code (30 s)';
+ tm=setInterval(()=>{t--;if(t<=0){clearInterval(tm);b.disabled=false;b.textContent='Renvoyer le code'}else b.textContent=`Renvoyer le code (${t} s)`},1000)}
+const UNKNOWN='Malheureusement, cette adresse e-mail n\'est associée à aucun abonnement OPLI TV.';
+/* Vérifie d'abord que l'e-mail est dans la table admin_abonnements (fonction email_autorise), puis envoie le code. */
+async function send(v){await ready;const ok=await sb.rpc('email_autorise',{e:v});if(ok.error)return{error:ok.error};if(ok.data!==true)return{error:{unknown:true}};return sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}})}
+/* Étape 1 : envoi du code */
+$('#lgf1').addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();const v=mail.value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){mail.classList.add('err');err(h1,'Entrez une adresse e-mail valide.');mail.focus();return}
+ mail.classList.remove('err');h1.classList.remove('err');const b=e.target.querySelector('.lg-go');b.disabled=true;b.firstChild.textContent='Envoi du code… ';
+ let r;try{r=await send(v)}catch(x){r={error:{message:'network'}}}
+ b.disabled=false;b.firstChild.textContent='Recevoir mon code ';
+ if(r.error){mail.classList.add('err');err(h1,r.error.unknown?UNKNOWN:/rate|seconds|too many/i.test(r.error.message||'')?'Trop de demandes. Patientez une minute avant de réessayer.':"Impossible d'envoyer le code pour le moment. Réessayez dans un instant.");return}
+ email=v;$('#lgto').textContent=v;step(1);otp.forEach(x=>{x.value='';x.classList.remove('f')});otp[0].focus();timer();},true);
+/* Étape 2 : vérification du code */
+$('#lgf2').addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();const c=otp.map(o=>o.value).join(''),h=$('#lgh2');
+ if(c.length<6){const g=$('#lgotp');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');err(h,'Entrez les 6 chiffres reçus par e-mail.');return}
+ await ready;const r=await sb.auth.verifyOtp({email,token:c,type:'email'});
+ if(r.error){const g=$('#lgotp');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');err(h,'Code incorrect ou expiré. Vérifiez-le ou demandez un nouveau code.');return}
+ h.classList.remove('err');step(2);
+ const q=await sb.from('admin_abonnements').select('identifiant,expiration').order('expiration',{ascending:false});
+ try{sessionStorage.setItem('opli_email',email);sessionStorage.setItem('opli_accounts',JSON.stringify(q.data||[]))}catch(x){}
+ setTimeout(()=>{if(location.hash==='#connexion')history.replaceState(null,'',location.pathname+location.search);location.reload()},900);},true);
+/* Renvoyer le code */
+$('#lgre').addEventListener('click',async e=>{e.stopImmediatePropagation();timer();const h=$('#lgh2');h.classList.remove('err');
+ const r=await send(email);h.textContent=r.error?"Impossible d'envoyer un nouveau code pour le moment.":'Nouveau code envoyé. Regardez votre boîte de réception.'},true);
+/* Déconnexion */
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-logout]'))return;e.preventDefault();e.stopImmediatePropagation();
+ try{await ready;await sb.auth.signOut()}catch(x){}try{sessionStorage.removeItem('opli_email');sessionStorage.removeItem('opli_accounts')}catch(x){}location.hash='';location.reload()},true);
+/* Session expirée ou supprimée : retour à l'écran de connexion. Sinon, mise à jour des comptes pour la prochaine ouverture. */
+if(window.OPLI_EMAIL&&!document.documentElement.classList.contains('lg-on'))ready.then(async()=>{const{data}=await sb.auth.getSession();
+ if(!data.session){try{sessionStorage.removeItem('opli_email');sessionStorage.removeItem('opli_accounts')}catch(x){}location.reload();return}
+ const q=await sb.from('admin_abonnements').select('identifiant,expiration').order('expiration',{ascending:false});
+ if(!q.error)try{sessionStorage.setItem('opli_accounts',JSON.stringify(q.data||[]))}catch(x){}}).catch(()=>{});
+/* La démo affiche « n'importe quel code fonctionne » : on retire cette mention en mode réel. */
+$$('#lg2 small, #lg2 p').forEach(el=>{if(/n'importe quel code/i.test(el.textContent))el.remove()});
+})();
 </script>
 </body>
 </html>
