@@ -4397,12 +4397,23 @@ html.dark .cw-macok p{color:#a1a1aa}
 /* Mode connecté : pas de donnée « connexions » dans la base, on masque cette case */
 .sb-live .sub-met{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sb-live .sub-met>div:nth-child(3){display:none!important}
 /* Mode connecté : la carte Mes identifiants ne montre que l'identifiant */
-.sb-live .ag3 .g3 .arow.r3:has(.cururl),.sb-live .ag3 .g3 .arow.idr,.sb-live .ag3 [data-reveal],.sb-live #ahint{display:none!important}
+.sb-live .ag3 .g3 .arow.r3:has(.cururl),.sb-live .ag3 [data-reveal],.sb-live #ahint{display:none!important}
 .sb-live .ag3 .g3 .arow.r3:has([data-idv="user"]){border-top:none!important}
 
 /* Abonnement sans date : statut gris */
 .sub-card.wh.nodate .sub-st{color:#a1a1aa!important}.sub-card.wh.nodate .sub-st i{background:#8e8e93!important}.sub-card.wh.nodate .sub-ring::before{display:none}
 .pf-ar.st-nodate .pf-at small{color:#86868b}
+
+/* Mot de passe : jamais affiché, pas de copie ; l'œil affiche un message */
+.ag3 [data-cpv="pass"]{display:none!important}
+.ag3 .g3 .arow.idr{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"l e" "v e"!important}
+.ag3 .g3 .arow.idr .idt{letter-spacing:.14em!important}
+.pw-inline{display:none;grid-area:v;font-size:14.5px;font-weight:550;color:#0b62c4;line-height:1.3;animation:pwIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pwIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ag3 .g3 .arow.idr.pw-on .idt{display:none!important}
+.ag3 .g3 .arow.idr.pw-on .pw-inline{display:block}
+html.dark .pw-inline{color:#6db4ff}
+@media(max-width:620px){.pw-inline{font-size:13.5px}}
 </style>
 <script>
 /* OPLI TV · couche PREMIUM : apparition en cascade des blocs de la page */
@@ -4509,6 +4520,14 @@ const MSG=`<div class="cw-macok"><span class="cw-macok-i"><svg width="26" height
 <b>Demande bien prise en compte</b><p>Votre adresse MAC sera activée sous 24 à 48 heures.</p></div>`;
 const fix=()=>{if(!ok.querySelector('.cw-tl'))return;const btn=ok.querySelector('[data-cwgo]');ok.innerHTML=MSG;if(btn)ok.appendChild(btn)};
 new MutationObserver(fix).observe(ok,{childList:true});fix();})();
+/* ===== Mes accès : le mot de passe n'est jamais affiché ; l'œil remplace les points par un court message ===== */
+(()=>{const row=document.querySelector('.ag3 .g3 .arow.idr');if(!row)return;
+const msg=document.createElement('span');msg.className='pw-inline';msg.textContent='Envoyé par e-mail avec vos identifiants.';
+const t=row.querySelector('.idt');if(t){t.textContent='••••••••';t.after(msg)}row.classList.remove('shown');
+document.addEventListener('click',e=>{const b=e.target.closest('.ag3 [data-eye]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const on=!row.classList.contains('pw-on');row.classList.toggle('pw-on',on);b.setAttribute('aria-pressed',on);
+ b.setAttribute('aria-label',on?'Masquer le message':'Où trouver mon mot de passe');},true);
+})();
 </script>
 <script>
 /* ===== Connexion Supabase : e-mail + code à 6 chiffres (envoyé par Resend via Supabase) =====
