@@ -4518,7 +4518,7 @@ new MutationObserver(fix).observe(ok,{childList:true});fix();})();
 (()=>{const CFG=window.OPLI_SB||{};if(!CFG.url||!CFG.anon)return;
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 let sb=null;const ready=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
- s.onload=()=>{sb=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,storageKey:'opli_sb'}});ok(sb)};s.onerror=()=>ko(new Error('cdn'));document.head.appendChild(s)});
+ s.onload=()=>{sb=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,storageKey:'opli_sb_vitrine_20261218'}});ok(sb)};s.onerror=()=>ko(new Error('cdn'));document.head.appendChild(s)});
 const step=k=>['#lg1','#lg2','#lg3'].forEach((s,j)=>{const e=$(s);if(e)e.hidden=j!==k});
 const mail=$('#lgmail'),h1=$('#lgh1'),otp=$$('#lgotp input');let email='',tm=null;
 const err=(el,msg)=>{el.classList.add('err');el.textContent=msg};
@@ -4526,7 +4526,7 @@ function timer(){const b=$('#lgre');let t=30;b.disabled=true;clearInterval(tm);b
  tm=setInterval(()=>{t--;if(t<=0){clearInterval(tm);b.disabled=false;b.textContent='Renvoyer le code'}else b.textContent=`Renvoyer le code (${t} s)`},1000)}
 const UNKNOWN='Malheureusement, cette adresse e-mail est incorrecte.';
 /* Vérifie d'abord que l'e-mail est dans la table admin_abonnements (fonction email_autorise), puis envoie le code. */
-async function send(v){await ready;const ok=await sb.rpc('email_autorise',{e:v});if(ok.error)return{error:ok.error};if(ok.data!==true)return{error:{unknown:true}};return sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}})}
+async function send(v){await ready;const ok=await sb.rpc('opli_vitrine_allowed_20261218',{e:v});if(ok.error)return{error:ok.error};if(ok.data!==true)return{error:{unknown:true}};return sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}})}
 /* Étape 1 : envoi du code */
 $('#lgf1').addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();const v=mail.value.trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){mail.classList.add('err');err(h1,'Entrez une adresse e-mail valide.');mail.focus();return}
@@ -4541,8 +4541,9 @@ $('#lgf2').addEventListener('submit',async e=>{e.preventDefault();e.stopImmediat
  await ready;const r=await sb.auth.verifyOtp({email,token:c,type:'email'});
  if(r.error){const g=$('#lgotp');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');err(h,'Code incorrect ou expiré. Vérifiez-le ou demandez un nouveau code.');return}
  h.classList.remove('err');step(2);
- const q=await sb.from('admin_abonnements').select('email,identifiant,expiration').order('expiration',{ascending:false});
+ const q=await sb.from('opli_vitrine_selected_20261218').select('email,identifiant,expiration').order('expiration',{ascending:false});
  const mine=(q.data||[]).filter(r=>String(r.email||'').trim().toLowerCase()===email).map(r=>({identifiant:r.identifiant,expiration:r.expiration}));
+ if(q.error||!mine.length){try{await sb.auth.signOut()}catch(x){}try{sessionStorage.removeItem('opli_email');sessionStorage.removeItem('opli_accounts')}catch(x){}step(0);err(h1,UNKNOWN);return}
  try{sessionStorage.setItem('opli_email',email);sessionStorage.setItem('opli_accounts',JSON.stringify(mine))}catch(x){}
  setTimeout(()=>{if(location.hash==='#connexion')history.replaceState(null,'',location.pathname+location.search);location.reload()},900);},true);
 /* Renvoyer le code */
@@ -4555,8 +4556,8 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-logout]'
 if(window.OPLI_EMAIL&&!document.documentElement.classList.contains('lg-on'))ready.then(async()=>{const{data}=await sb.auth.getSession();
  if(!data.session){try{sessionStorage.removeItem('opli_email');sessionStorage.removeItem('opli_accounts')}catch(x){}location.reload();return}
  const me=String(data.session.user&&data.session.user.email||window.OPLI_EMAIL||'').toLowerCase();
- const q=await sb.from('admin_abonnements').select('email,identifiant,expiration').order('expiration',{ascending:false});
- if(!q.error)try{sessionStorage.setItem('opli_accounts',JSON.stringify((q.data||[]).filter(r=>String(r.email||'').trim().toLowerCase()===me).map(r=>({identifiant:r.identifiant,expiration:r.expiration}))))}catch(x){}}).catch(()=>{});
+ const q=await sb.from('opli_vitrine_selected_20261218').select('email,identifiant,expiration').order('expiration',{ascending:false});
+ const fresh=(q.data||[]).filter(r=>String(r.email||'').trim().toLowerCase()===me).map(r=>({identifiant:r.identifiant,expiration:r.expiration})); if(q.error||!fresh.length){try{sessionStorage.removeItem('opli_email');sessionStorage.removeItem('opli_accounts');await sb.auth.signOut()}catch(x){}location.reload();return}try{const previous=sessionStorage.getItem('opli_accounts');const updated=JSON.stringify(fresh);sessionStorage.setItem('opli_accounts',updated);if(previous!==updated)location.reload()}catch(x){}}).catch(()=>{});
 /* La démo affiche « n'importe quel code fonctionne » : on retire cette mention en mode réel. */
 $$('#lg2 small, #lg2 p').forEach(el=>{if(/n'importe quel code/i.test(el.textContent))el.remove()});
 })();
