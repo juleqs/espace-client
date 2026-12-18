@@ -4858,6 +4858,13 @@ html:not(.dark) .ctut-gen:hover{background:#0077ed!important}
 #v-avenir .renew{margin-top:40px!important}
 }
 
+/* Correctif : menu profil sur mobile, on peut défiler jusqu'à « Se déconnecter » */
+@media(max-width:760px){
+.pf-pop{max-height:calc(100dvh - 80px - env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:20px}
+html.pf-open,html.pf-open body{overflow:hidden!important}
+html.pf-open .tbar,html.pf-open .cw-fab,html.pf-open #cwb,html.pf-open .help{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
+}
+
 /* ===== Mode jour : bulle fermée du fil des annonces (variantes) ===== */
 /* Queue des bulles dessinée en masque */
 #maj .mj-stack>.mj-b:last-child::after{display:none!important}
@@ -5056,12 +5063,10 @@ html.lg-on .lg .lg-in h1{font-size:38px!important;letter-spacing:-.045em}
 
 .lg-top-m{display:none!important}
 @media(max-width:900px){html.lg-on .lg .lg-top-m{display:flex!important}}
-/* PC comme mobile : la photo seule, sans texte ni pastilles */
-html.lg-on .lg .lg-txt,html.lg-on .lg .lg-pill,html.lg-on .lg .lg-r>.lg-logo{display:none!important}
-/* Titre sur une seule ligne */
-
-html.lg-on .lg .lg-in h1{white-space:nowrap;font-size:clamp(40px,3.9vw,56px)!important}
-@media(max-width:900px){html.lg-on .lg .lg-in h1{font-size:clamp(30px,8.6vw,38px)!important}}
+/* PC : phrase sobre sur la photo, sans pastilles */
+html.lg-on .lg .lg-pill,html.lg-on .lg .lg-r>.lg-logo,html.lg-on .lg .lg-pts{display:none!important}
+/* Titre : deux lignes sur PC, une ligne sur mobile */
+@media(max-width:900px){html.lg-on .lg .lg-in h1 br{display:none}html.lg-on .lg .lg-in h1{white-space:nowrap;font-size:clamp(30px,8.6vw,38px)!important}}
 /* ===== ESSAI C : en-têtes intégrés pleine largeur sur les autres pages ===== */
 .fb-hide{display:none!important}
 .fb{position:relative!important;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;
@@ -5571,6 +5576,10 @@ vo.querySelector('.mj-pl').addEventListener('click',()=>{if(vo.classList.contain
 wv.addEventListener('click',e=>{const r=wv.getBoundingClientRect();pos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*tot;draw();});
 sp.addEventListener('click',()=>{rate=rate===1?1.5:rate===1.5?2:1;sp.textContent=(rate===1.5?'1,5':rate)+'×';});});
 })();
+/* Menu profil ouvert : la page ne défile plus derrière, la barre du bas s'efface (mobile) */
+(()=>{let pop=null;const sync=()=>{if(!pop)pop=document.querySelector('.pf-pop');document.documentElement.classList.toggle('pf-open',!!pop&&!pop.hidden&&pop.getClientRects().length>0&&matchMedia('(max-width:760px)').matches);};
+new MutationObserver(()=>{if(!pop){pop=document.querySelector('.pf-pop');if(pop)new MutationObserver(sync).observe(pop,{attributes:true,attributeFilter:['hidden']});}sync();}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',()=>setTimeout(sync,0),true);})();
 /* Fil des annonces : bulle gris clair translucide (mode jour) */
 (()=>{const d=document.querySelector('#maj details.mj2');if(d)d.classList.add('mjc3');})();
 /* Mes accès : bulle Renouvellement, 2 versions (aperçu) */
@@ -5634,7 +5643,10 @@ sw.hidden=true;set(2);
 (()=>{const t=document.querySelector('#lg .lg-top'),r=document.querySelector('#lg .lg-r');if(!t||!r||r.querySelector('.lg-top-m'))return;
 const c=t.cloneNode(true);c.classList.add('lg-top-m');c.removeAttribute('id');r.appendChild(c);})();
 /* Titre de connexion sur une ligne : « Votre espace client. » */
-(()=>{const h=document.getElementById('lgh');if(!h)return;h.querySelectorAll('br').forEach(b=>b.replaceWith(document.createTextNode(' ')));})();
+(()=>{const h=document.getElementById('lgh');if(!h)return;h.querySelectorAll('br').forEach(b=>b.before(document.createTextNode(' ')));})();
+/* Phrase sur la photo (PC) */
+(()=>{const t=document.querySelector('#lg .lg-txt');if(!t)return;const h=t.querySelector('h2'),p=t.querySelector('p');
+if(h)h.innerHTML='Votre abonnement,<br>simplement<span>.</span>';if(p)p.textContent='Accès, renouvellement et assistance au même endroit.';})();
 /* ESSAI C : en-têtes intégrés sur les autres pages */
 (()=>{const M={avenir:'#car',parrainage:'.pban',acces:'.uban',assistance:'.aban',depannage:'.dban'};
 const hd=document.getElementById('hd');
