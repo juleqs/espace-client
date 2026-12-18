@@ -80,7 +80,7 @@ if(!Array.isArray(a)||!a.length)return;
 window.OPLI_ACCOUNTS=a.filter(function(c){return c}).map(function(c){return{user:c.identifiant||'Mon compte',exp:c.expiration?String(c.expiration).slice(0,10):null,f:'12 mois'}});
 if(!window.OPLI_ACCOUNTS.length)return;
 var p=window.OPLI_ACCOUNTS[0];window.OPLI_EXPIRY=p.exp||'';
-document.documentElement.classList.add('sb-live');})();
+window.OPLI_PASS='test';document.documentElement.classList.add('sb-live');})();
 </script>
 </head>
 <body>
@@ -4400,7 +4400,7 @@ html.dark .cw-macok p{color:#a1a1aa}
 /* Mode connecté : la carte Mes identifiants ne montre que l'identifiant */
 .sb-live .ag3 [data-reveal]{display:none!important}
 /* Mode connecté : le mot de passe reste en points ; œil et copie inactifs */
-.sb-live .ag3 .g3 .arow.idr [data-eye],.sb-live .ag3 .g3 .arow.idr [data-cpv="pass"]{opacity:.4;pointer-events:none;cursor:default}
+
 
 /* Abonnement sans date : statut gris */
 .sub-card.wh.nodate .sub-st{color:#a1a1aa!important}.sub-card.wh.nodate .sub-st i{background:#8e8e93!important}.sub-card.wh.nodate .sub-ring::before{display:none}
@@ -4633,11 +4633,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cpv="user"
 const prev=window.OPLI_setAcc;if(prev)window.OPLI_setAcc=i=>{cur=i;prev(i);paint()};
 })();
 
-/* Mode connecté : le mot de passe n'est jamais révélé ni copié */
-(()=>{if(!document.documentElement.classList.contains('sb-live'))return;const r=document.querySelector('.ag3 .g3 .arow.idr');if(!r)return;
-const t=r.querySelector('.idt');if(t)t.textContent='••••••••';r.classList.remove('shown');
-r.querySelectorAll('[data-eye],[data-cpv="pass"]').forEach(b=>{b.setAttribute('aria-disabled','true');b.tabIndex=-1});
-document.addEventListener('click',e=>{if(e.target.closest('.ag3 .arow.idr [data-eye],.ag3 .arow.idr [data-cpv="pass"]')){e.preventDefault();e.stopImmediatePropagation()}},true);})();
+
 </script>
 </body>
 </html>
