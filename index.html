@@ -5067,6 +5067,11 @@ html.lg-on .lg .lg-in h1{font-size:38px!important;letter-spacing:-.045em}
 html.lg-on .lg .lg-pill,html.lg-on .lg .lg-r>.lg-logo,html.lg-on .lg .lg-pts{display:none!important}
 /* Titre : deux lignes sur PC, une ligne sur mobile */
 @media(max-width:900px){html.lg-on .lg .lg-in h1 br{display:none}html.lg-on .lg .lg-in h1{white-space:nowrap;font-size:clamp(30px,8.6vw,38px)!important}}
+/* Sécurité d'affichage : tant qu'on n'est pas connecté, l'espace client est entièrement masqué
+   (sur iPhone, le clavier peut décaler l'écran et laisser voir ce qu'il y a derrière). */
+html.lg-on body>*:not(#lg):not(script):not(style):not(link){visibility:hidden!important;pointer-events:none!important}
+html.lg-on,html.lg-on body{background:#eef4fa!important;height:100%!important;overscroll-behavior:none}
+html.lg-on .lg{min-height:100dvh}
 /* ===== ESSAI C : en-têtes intégrés pleine largeur sur les autres pages ===== */
 .fb-hide{display:none!important}
 .fb{position:relative!important;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;
