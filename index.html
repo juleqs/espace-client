@@ -4224,7 +4224,7 @@ html:not(.dark) body::before{content:"";position:fixed;inset:0;z-index:-1;pointe
 
 /* 3. Cartes en verre dépoli sur le fond (mode clair) */
 html:not(.dark) :is(.card:not(.act),.g3,.chg,.bck,.bapp,.bpk,.opt.optd,.dev3,.tvc,.pcd,.dem,.pempty,.pdec,.pdo,.bside,.tsrch,.chat,.s3 li,.s3-pl,.s3-v,.aseg,.pseg,details.maj,.ctut,.ctut-gen,.bdone,.pick,.prw,.plink,.pstat,.phist,.tvb){
- background:rgba(255,255,255,.66)!important;-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+ background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 1px 1px rgba(16,32,64,.03),0 18px 40px -14px rgba(28,58,110,.16)!important;border-color:transparent!important}
 html:not(.dark) .ag3 .g3 .arow.r3{border-top-color:rgba(20,40,80,.06)!important}
 
@@ -4430,6 +4430,27 @@ html.dark .ag3 .g3 .v3,html.dark .ag3 .g3 .tcopy.ico,html.dark .ag3 .g3 .ieye{ba
 #mgo,.mgo{background:#0071e3!important;box-shadow:none!important}
 #mgo:hover,.mgo:hover{background:#0077ed!important}
 html.dark .m4-ic{background:rgba(10,132,255,.18)!important;color:#5eb0ff!important}
+
+/* ====== Conseiller OPLI : plus sobre, moins d'informations ====== */
+/* moins d'éléments d'un coup */
+#cw .cw-st,#cw [data-cwv] > .cw-eye,#cw [data-cwv="home"] .cw-msg{display:none!important}
+#cw [data-cwv="home"] .cw-rt small,#cw [data-cwv="sup"] .cw-rt small{display:none!important}
+#cw [data-cwv] > h3{font-size:19px!important;letter-spacing:-.02em!important;margin:4px 2px 14px!important}
+/* liste groupée façon iOS : un seul bloc, séparateurs fins */
+#cw .cw-list{gap:0!important;background:#fff!important;border-radius:18px!important;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -14px rgba(16,24,40,.18)!important}
+#cw .cw-row{border:none!important;border-radius:0!important;box-shadow:none!important;background:none!important;margin:0!important;padding:13px 14px!important;min-height:56px;position:relative}
+#cw .cw-row+.cw-row::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:#eef0f3}
+#cw .cw-row:hover,#cw .cw-row:focus-visible{background:#f6f7f9!important}
+#cw .cw-rt b{font-size:15.5px!important;font-weight:550!important}
+/* icônes monochromes, une seule teinte */
+#cw .cw-ri,#cw .cw-ri[class*="k-"]{width:34px!important;height:34px!important;border-radius:10px!important;background:#f2f2f7!important;color:#1d1d1f!important;box-shadow:none!important}
+#cw .cw-ri svg{width:19px!important;height:19px!important;stroke-width:1.8!important}
+#cw .cw-ar{color:#c7c7cc!important;width:16px;height:16px}
+#cw .cw-row:hover .cw-ar{color:#8e8e93!important}
+html.dark #cw .cw-list{background:#151b26!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+html.dark #cw .cw-row+.cw-row::before{background:rgba(255,255,255,.07)}
+html.dark #cw .cw-ri,html.dark #cw .cw-ri[class*="k-"]{background:rgba(255,255,255,.08)!important;color:#f5f5f7!important}
+html.dark #cw .cw-row:hover{background:rgba(255,255,255,.04)!important}
 </style>
 <script>
 /* OPLI TV · couche PREMIUM : apparition en cascade des blocs de la page */
