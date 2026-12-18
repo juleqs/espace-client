@@ -3020,7 +3020,7 @@ $$('#v-avenir a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventD
 {const mail=($('.me .mail')||{}).textContent?.trim()||'client@oplitv.fr';
 let h=2166136261;for(const c of mail){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<8;i++){h=(Math.imul(h,
 1664525)+1013904223)>>>0;code+=A[(h>>>27)];}
-const link='https://oplitv.fr',msg=`Salut ! Rejoins OPLI TV : avec mon code OPLI10, tu as -10 % sur ton abonnement 👉 ${link}`;
+const link='https://oplitv.fr',msg=`Je t'invite à rejoindre OPLI TV ! Viens de ma part avec le code OPLI10 et profite de -10 % sur ton abonnement 👉 ${link}`;
 $$('.pacc').forEach(e=>e.textContent=mail);
 $('#plk').innerHTML='<b>OPLI10</b><small>-10 % pour votre filleul</small>';
 $('#pcopy').addEventListener('click',async e=>{const sp=$('span',e.currentTarget);if(navigator.share){try{await navigator.share({title:'OPLI TV',text:msg});return;}catch(x){if(x&&x.name==='AbortError')return;}}copyText(msg,null);sp.textContent='Message copié';setTimeout(()=>sp.textContent='Partager',1800);});
@@ -4528,6 +4528,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ag3 [data-eye]'
  const on=!row.classList.contains('pw-on');row.classList.toggle('pw-on',on);b.setAttribute('aria-pressed',on);
  b.setAttribute('aria-label',on?'Masquer le message':'Où trouver mon mot de passe');},true);
 })();
+
+/* ===== Informations de mon compte : ajoute « Utilisateur » en tête de liste ===== */
+(()=>{const dl=document.querySelector('.sub-inf dl'),u=document.getElementById('subu');if(!dl||!u)return;
+const row=document.createElement('div');row.innerHTML='<dt>Utilisateur</dt><dd id="subu2"></dd>';dl.prepend(row);
+const dd=row.querySelector('dd'),sync=()=>{dd.textContent=u.textContent};sync();
+new MutationObserver(sync).observe(u,{childList:true,characterData:true,subtree:true});})();
 </script>
 <script>
 /* ===== Connexion Supabase : e-mail + code à 6 chiffres (envoyé par Resend via Supabase) =====
